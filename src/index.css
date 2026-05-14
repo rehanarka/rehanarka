@@ -58,12 +58,33 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #5eead4 #050507;
+  scrollbar-width: thin;
 }
 
 body {
   min-width: 320px;
   min-height: 100svh;
   margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5eead4;
+  border: 2px solid #050507;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2dd4bf;
 }
 
 button,

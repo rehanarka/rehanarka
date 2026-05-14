@@ -288,11 +288,14 @@ export default function PixelSnow({
     window.addEventListener('resize', handleResize);
 
     const startTime = performance.now();
-    const animate = () => {
+    let lastRenderTime = 0;
+    const frameInterval = 1000 / 30;
+    const animate = (timestamp) => {
       animationRef.current = requestAnimationFrame(animate);
 
       // Only render if visible
-      if (isVisibleRef.current) {
+      if (isVisibleRef.current && timestamp - lastRenderTime >= frameInterval) {
+        lastRenderTime = timestamp;
         material.uniforms.uTime.value = (performance.now() - startTime) * 0.001;
         renderer.render(scene, camera);
       }

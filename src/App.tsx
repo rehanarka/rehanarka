@@ -1,35 +1,48 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import PixelSnow from './components/PixelSnow'
-import LogoLoop from './components/LogoLoop'
-import ProfileCard from './components/ProfileCard'
-import { SiLaravel, SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, LazyMotion, domAnimation, m, useScroll, useTransform } from 'framer-motion'
+
+const PixelSnow = lazy(() => import('./components/PixelSnow'))
+const ProfileCard = lazy(() => import('./components/ProfileCard'))
+const TechLogoLoop = lazy(() => import('./components/TechLogoLoop'))
 
 const projects = [
-  { title: 'SnackFlow', type: 'Commerce App', desc: 'Website penjualan snack dengan katalog, keranjang, checkout, dan dashboard admin.', stack: 'Laravel / React / MySQL' },
-  { title: 'Portfolio Lab', type: 'Personal Site', desc: 'Landing page dark pixel dengan motion, layout responsif, dan visual yang tajam.', stack: 'React / Tailwind / Framer' },
-  { title: 'Admin Console', type: 'Dashboard UI', desc: 'Interface dashboard untuk melihat data, status transaksi, dan aktivitas user secara cepat.', stack: 'TypeScript / API / Charts' },
+  { title: 'KosJemberan', type: 'Fullstack Laravel App', desc: 'Platform pencarian kos area Jember dengan list kos, filter, detail kos, dan informasi fasilitas.', detail: 'KosJemberan adalah aplikasi fullstack Laravel untuk membantu pengguna mencari kos di area Jember tanpa ribet. Project ini punya landing page, daftar kos dengan filter, dan halaman detail kos yang menampilkan harga, fasilitas, jarak kampus, serta galeri foto kos.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
+  { title: 'SnackFlow', type: 'Fullstack Laravel App', desc: 'Website penjualan snack dengan katalog, keranjang, checkout, dan dashboard admin.', detail: 'SnackFlow dibuat sebagai aplikasi fullstack Laravel untuk mengelola alur toko snack dari sisi customer sampai admin. Fokusnya ada di tampilan katalog yang jelas, proses order yang gampang, dan dashboard admin untuk update produk serta pesanan.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f172a,#111827)', cover: '', gallery: [] },
+  { title: 'TokoFlora', type: 'Fullstack Laravel App', desc: 'Sistem manajemen toko sembako untuk stok barang, transaksi, dan laporan toko.', detail: 'TokoFlora adalah aplikasi fullstack Laravel untuk membantu pemilik toko mencatat produk, mengelola stok, melihat transaksi, dan membaca laporan sederhana. Project ini cocok ditonjolkan sebagai sistem operasional yang praktis dan dekat dengan kebutuhan bisnis harian.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(52,211,153,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '', gallery: [] },
+  { title: 'Monage', type: 'Fullstack Laravel App', desc: 'Aplikasi manajemen keuangan untuk mencatat pemasukan, pengeluaran, dan ringkasan saldo.', detail: 'Monage dirancang sebagai aplikasi fullstack Laravel untuk membuat pencatatan keuangan lebih rapi. Fitur utamanya bisa berisi kategori transaksi, histori cashflow, ringkasan saldo, dan visual sederhana untuk membantu user membaca kondisi keuangan.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(45,212,191,0.28),rgba(15,23,42,0.95)),linear-gradient(45deg,#134e4a,#111827)', cover: '', gallery: [] },
 ]
-const techLogos = [
-  { node: <SiReact />, title: 'React', href: 'https://react.dev' },
-  { node: <SiNextdotjs />, title: 'Next.js', href: 'https://nextjs.org' },
-  { node: <SiTypescript />, title: 'TypeScript', href: 'https://www.typescriptlang.org' },
-  { node: <SiTailwindcss />, title: 'Tailwind CSS', href: 'https://tailwindcss.com' },
-  { node: <SiLaravel />, title: 'Laravel', href: 'https://laravel.com' },
-]
-
 function App() {
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null)
+  const [projectScrollProgress, setProjectScrollProgress] = useState(0)
+  const [loadEffects, setLoadEffects] = useState(false)
+  const projectScrollerRef = useRef<HTMLDivElement | null>(null)
   const { scrollYProgress } = useScroll()
   const heroTextY = useTransform(scrollYProgress, [0, 0.28], [0, -90])
   const heroPhotoY = useTransform(scrollYProgress, [0, 0.28], [0, -110])
   const heroPhotoOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0.18])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0.28])
+  const handleProjectScroll = () => {
+    const scroller = projectScrollerRef.current
+    if (!scroller) return
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth
+    setProjectScrollProgress(maxScroll > 0 ? scroller.scrollLeft / maxScroll : 0)
+  }
+  useEffect(() => {
+    const id = window.setTimeout(() => setLoadEffects(true), 1200)
+    return () => window.clearTimeout(id)
+  }, [])
 
   return (
+    <LazyMotion features={domAnimation}>
     <main className="relative min-h-svh overflow-x-hidden bg-black text-slate-50">
-      <PixelSnow className="fixed inset-0 z-0 pointer-events-none opacity-60" color="#ffffff" flakeSize={0.006} minFlakeSize={1} pixelResolution={120} speed={0.45} depthFade={7} farPlane={18} brightness={0.75} gamma={0.4545} density={0.12} variant="square" direction={125} />
-      <motion.div className="fixed left-0 top-0 z-30 h-1 w-full origin-left bg-teal-300 shadow-[0_0_24px_rgba(94,234,212,0.75)]" style={{ scaleX: scrollYProgress }} />
+      {loadEffects && (
+        <Suspense fallback={null}>
+          <PixelSnow className="fixed inset-0 z-0 pointer-events-none opacity-60 " color="#ffffff" flakeSize={0.006} minFlakeSize={1} pixelResolution={120} speed={0.45} depthFade={7} farPlane={18} brightness={0.75} gamma={0.4545} density={0.12} variant="square" direction={125} />
+        </Suspense>
+      )}
+      <m.div className="fixed left-0 top-0 z-30 h-1 w-full origin-left bg-teal-300 shadow-[0_0_24px_rgba(94,234,212,0.75)]" style={{ scaleX: scrollYProgress }} />
 
-      <motion.nav className="fixed left-1/2 top-5 z-20 flex min-h-14 w-[min(920px,calc(100%-32px))] -translate-x-1/2 items-center justify-between rounded-lg border border-white/15 bg-zinc-950/45 px-4 shadow-2xl shadow-black/35 backdrop-blur-xl" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+      <m.nav className="fixed left-1/2 top-5 z-20 flex min-h-14 w-[min(920px,calc(100%-32px))] -translate-x-1/2 items-center justify-between rounded-lg border border-white/15 bg-zinc-950/45 px-4 shadow-2xl shadow-black/35 backdrop-blur-xl" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
         <a className="[font-family:var(--font-display)] text-3xl text-teal-300 no-underline drop-shadow-[0_0_18px_rgba(94,234,212,0.52)]" href="/">
           PORTO
         </a>
@@ -38,20 +51,26 @@ function App() {
           <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#about">About</a>
           <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#contact">Contact</a>
         </div>
-      </motion.nav>
+      </m.nav>
 
       <section className="relative z-10 mx-auto grid min-h-svh w-[min(1120px,calc(100%-32px))] items-center gap-10 px-0 pb-12 pt-32 text-center md:grid-cols-[1.15fr_0.85fr] md:text-left">
-        <motion.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
+        <m.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300 md:text-5xl">Fullstack Developer</p>
           <h1 className="mx-auto max-w-5xl [font-family:var(--font-display)] text-[clamp(5rem,14vw,11.5rem)] font-normal leading-[0.78] text-white drop-shadow-[0_0_42px_rgba(94,234,212,0.22)] md:mx-0">CODING WITH LOVE</h1>
-        </motion.div>
+        </m.div>
 
-        <motion.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg border border-white/15 bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
+        <m.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg  bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
+          {loadEffects ? (
+            <Suspense fallback={<div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>}>
             <ProfileCard name="Reihan Arka Permana" title='' handle="javicodes" status="Online" contactText="Contact Me" avatarUrl="/Foto.jpeg" miniAvatarUrl="/Foto.jpeg" showUserInfo={false} enableTilt={true} enableMobileTilt={false} onContactClick={() => console.log('Contact clicked')} behindGlowColor="rgba(94, 234, 212, 0.67)" behindGlowSize="55%" iconUrl="/assets/demo/iconpattern.png" behindGlowEnabled innerGradient="linear-gradient(145deg,rgba(94,234,212,0.32) 0%,rgba(20,184,166,0.18) 48%,rgba(255,255,255,0.06) 100%)"/>
-        </motion.div>
+            </Suspense>
+          ) : (
+            <div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>
+          )}
+        </m.div>
       </section>
 
-      <motion.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+      <m.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">About Me</p>
           <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I BUILD WEB THAT FEELS ALIVE</h2>
@@ -59,42 +78,107 @@ function App() {
         <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
           <p className="text-base leading-8 text-slate-300 md:text-lg">Saya fokus bikin website yang tampilannya kuat, flow-nya jelas, dan tetap nyaman dipakai. Bagian yang saya suka: ngerapihin detail UI, bikin interaksi kecil terasa halus, dan menyambungkan frontend ke backend sampai produknya beneran jalan.</p>
         </div>
-      </motion.section>
+      </m.section>
 
       <section id="work" className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] py-24">
-        <motion.div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+        <m.div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
           <div>
             <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
             <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
           </div>
           <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Beberapa arah project yang cocok ditaruh di portfolio kamu. Nanti tinggal ganti title dan deskripsinya sesuai project asli.</p>
-        </motion.div>
+        </m.div>
 
-        <motion.div className="relative flex justify-center items-center mb-10 h-28 overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
-          <LogoLoop logos={techLogos} speed={80} direction="left" logoHeight={52} gap={58} hoverSpeed={0} scaleOnHover fadeOut fadeOutColor="#000000" ariaLabel="Technology stack" />
-        </motion.div>
+        <m.div className="relative mb-10 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
+          {loadEffects && (
+            <Suspense fallback={<div className="[font-family:var(--font-display)] text-3xl text-teal-300">Loading Stack</div>}>
+              <TechLogoLoop />
+            </Suspense>
+          )}
+        </m.div>
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="relative">
+          <div ref={projectScrollerRef} className="-mx-4 flex snap-x gap-5 overflow-x-auto px-4 py-8 [mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_24px,black_calc(100%-24px),transparent)] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" onScroll={handleProjectScroll}>
           {projects.map((project, index) => (
-            <motion.article className="group rounded-lg border border-white/10 bg-zinc-950/50 p-5 backdrop-blur-md transition duration-200 hover:border-teal-300/40 hover:bg-white/[0.06]" key={project.title} initial={{ opacity: 0, y: 60, rotateX: -12 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} whileHover={{ y: -8 }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.6, delay: index * 0.1, ease: 'easeOut' }}>
-              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">{project.type}</p>
-              <h3 className="mt-5 [font-family:var(--font-display)] text-4xl font-normal leading-none text-white">{project.title}</h3>
-              <p className="mt-4 min-h-24 text-sm leading-7 text-slate-400">{project.desc}</p>
-              <p className="mt-8 border-t border-white/10 pt-4 text-xs uppercase tracking-[0.18em] text-slate-500">{project.stack}</p>
-            </motion.article>
+            <m.button className="group relative w-[82vw] shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-zinc-950/80 text-left text-slate-100 shadow-2xl shadow-black/30 transition duration-200 hover:border-teal-300/70 hover:bg-zinc-900/90 sm:w-[430px]" key={project.title} type="button" onClick={() => setSelectedProject(project)} initial={{ opacity: 0, y: 48 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -8 }} whileTap={{ scale: 0.98 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.5, delay: index * 0.08, ease: 'easeOut' }}>
+              <m.div className="absolute left-0 top-0 z-20 h-1 w-full origin-left bg-teal-300" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: false, amount: 0.7 }} transition={{ duration: 0.7, delay: index * 0.12 }} />
+              <div className="relative h-56 overflow-hidden bg-slate-100" style={{ background: project.image }}>
+                {project.cover && <img className="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" src={project.cover} alt={`${project.title} cover`} loading="lazy" />}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,255,255,0.35),transparent_24%),linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.52))]" />
+                <div className="absolute left-6 top-6 rounded-md bg-black/70 px-3 py-2 shadow-xl backdrop-blur-md">
+                  <span className="[font-family:var(--font-display)] text-3xl leading-none text-teal-600">{project.title.slice(0, 2)}</span>
+                </div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="[font-family:var(--font-display)] text-5xl leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">{project.title}</p>
+                </div>
+                <div className="absolute right-0 top-0 rounded-bl-lg border-b border-l border-white/10 bg-teal-300 px-4 py-3 [font-family:var(--font-display)] text-2xl leading-none text-black">Personal Project</div>
+              </div>
+
+              <div className="relative flex min-h-64 flex-col p-5">
+                <div className="flex items-center gap-3">
+                  <div className="grid size-11 place-items-center rounded-md border border-teal-300/30 bg-teal-300/10 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">{project.title.charAt(0)}</div>
+                  <h3 className="[font-family:var(--font-display)] text-4xl font-normal leading-none text-white">{project.title}</h3>
+                </div>
+                <p className="mt-4 min-h-24 text-base leading-7 text-slate-300"><strong className="text-slate-100">{project.role}</strong> - {project.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.stack.split(' / ').map((item) => (
+                    <span className="rounded-md border border-teal-300/20 bg-teal-300/10 px-2 py-1 [font-family:var(--font-display)] text-xl leading-none text-teal-300" key={item}>{item}</span>
+                  ))}
+                </div>
+                <span className="absolute -bottom-3 -right-3 grid size-16 place-items-center rounded-full bg-teal-300 text-4xl text-black shadow-xl shadow-teal-300/30 transition group-hover:scale-110">›</span>
+              </div>
+            </m.button>
           ))}
+          </div>
+          <div className="mx-auto mt-3 h-2 w-[min(320px,70%)] overflow-hidden rounded-full bg-white/10">
+            <m.div className="h-full origin-left rounded-full bg-teal-300 shadow-[0_0_18px_rgba(94,234,212,0.75)]" animate={{ scaleX: projectScrollProgress || 0.08 }} transition={{ duration: 0.18, ease: 'easeOut' }} />
+          </div>
         </div>
       </section>
 
-      <motion.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+      <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Contact</p>
           <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">LET'S MAKE SOMETHING COOL</h2>
-          <motion.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</motion.a>
+          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</m.a>
         </div>
-      </motion.section>
+      </m.section>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <m.div className="fixed inset-0 z-40 grid place-items-center bg-black/75 px-4 backdrop-blur-md" role="dialog" aria-modal="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedProject(null)}>
+            <m.div className="relative max-h-[88svh] w-[min(620px,100%)] overflow-y-auto rounded-lg border border-teal-300/25 bg-zinc-950/95 p-5 shadow-2xl shadow-teal-300/15 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" initial={{ opacity: 0, y: 36, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.96 }} transition={{ duration: 0.25 }} onClick={(event) => event.stopPropagation()}>
+              <button className="absolute right-4 top-4 rounded-lg border border-white/10 px-3 py-1 [font-family:var(--font-display)] text-xl text-slate-300 transition hover:border-teal-300/40 hover:text-teal-300" type="button" onClick={() => setSelectedProject(null)}>Close</button>
+              <p className="mb-3 pr-20 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">{selectedProject.type}</p>
+              <h3 className="[font-family:var(--font-display)] text-[clamp(3.5rem,9vw,6rem)] font-normal leading-[0.82] text-white">{selectedProject.title}</h3>
+              {selectedProject.gallery.length > 0 ? (
+                <div className="mt-5 overflow-hidden rounded-lg border border-white/10 bg-white p-2 shadow-2xl shadow-teal-300/10">
+                  <img className="max-h-[52svh] w-full rounded-md object-contain" src={selectedProject.gallery[0]} alt={`${selectedProject.title} project showcase`} />
+                </div>
+              ) : (
+                <div className="mt-5 grid h-44 place-items-center overflow-hidden rounded-lg border border-white/10 bg-zinc-900 sm:h-52" style={{ background: selectedProject.image }}>
+                  <p className="[font-family:var(--font-display)] text-4xl leading-none text-white/80 sm:text-5xl">{selectedProject.title}</p>
+                </div>
+              )}
+              <p className="mt-6 text-base leading-8 text-slate-300">{selectedProject.detail}</p>
+              <div className="mt-8 grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
+                <div>
+                  <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Role</p>
+                  <p className="mt-2 text-sm text-slate-400">{selectedProject.role}</p>
+                </div>
+                <div>
+                  <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Stack</p>
+                  <p className="mt-2 text-sm text-slate-400">{selectedProject.stack}</p>
+                </div>
+              </div>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </main>
+    </LazyMotion>
   )
 }
 
 export default App
+
