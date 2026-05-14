@@ -105,9 +105,6 @@ function App() {
               <div className="relative h-56 overflow-hidden bg-slate-100" style={{ background: project.image }}>
                 {project.cover && <img className="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" src={project.cover} alt={`${project.title} cover`} loading="lazy" />}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,255,255,0.35),transparent_24%),linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.52))]" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="[font-family:var(--font-display)] text-5xl leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">{project.title}</p>
-                </div>
                 <div className="absolute right-0 top-0 rounded-bl-lg border-b border-l border-white/10 bg-teal-300 px-4 py-3 [font-family:var(--font-display)] text-2xl leading-none text-black">Personal Project</div>
               </div>
 
