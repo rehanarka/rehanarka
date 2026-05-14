@@ -62,7 +62,7 @@ function App() {
         <m.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg  bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
           {loadEffects ? (
             <Suspense fallback={<div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>}>
-            <ProfileCard name="Reihan Arka Permana" title='' handle="javicodes" status="Online" contactText="Contact Me" avatarUrl="/Foto.jpeg" miniAvatarUrl="/Foto.jpeg" showUserInfo={false} enableTilt={true} enableMobileTilt={false} onContactClick={() => console.log('Contact clicked')} behindGlowColor="rgba(94, 234, 212, 0.67)" behindGlowSize="55%" iconUrl="/assets/demo/iconpattern.png" behindGlowEnabled innerGradient="linear-gradient(145deg,rgba(94,234,212,0.32) 0%,rgba(20,184,166,0.18) 48%,rgba(255,255,255,0.06) 100%)"/>
+            <ProfileCard className='hidden lg:flex' name="Reihan Arka Permana" title='' handle="javicodes" status="Online" contactText="Contact Me" avatarUrl="/Foto.jpeg" miniAvatarUrl="/Foto.jpeg" showUserInfo={false} enableTilt={true} enableMobileTilt={false} onContactClick={() => console.log('Contact clicked')} behindGlowColor="rgba(94, 234, 212, 0.67)" behindGlowSize="55%" iconUrl="/assets/demo/iconpattern.png" behindGlowEnabled innerGradient="linear-gradient(145deg,rgba(94,234,212,0.32) 0%,rgba(20,184,166,0.18) 48%,rgba(255,255,255,0.06) 100%)"/>
             </Suspense>
           ) : (
             <div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>
@@ -105,9 +105,6 @@ function App() {
               <div className="relative h-56 overflow-hidden bg-slate-100" style={{ background: project.image }}>
                 {project.cover && <img className="absolute inset-0 h-full w-full object-cover object-center transition duration-300 group-hover:scale-105" src={project.cover} alt={`${project.title} cover`} loading="lazy" />}
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_16%_18%,rgba(255,255,255,0.35),transparent_24%),linear-gradient(180deg,transparent_45%,rgba(0,0,0,0.52))]" />
-                <div className="absolute left-6 top-6 rounded-md bg-black/70 px-3 py-2 shadow-xl backdrop-blur-md">
-                  <span className="[font-family:var(--font-display)] text-3xl leading-none text-teal-600">{project.title.slice(0, 2)}</span>
-                </div>
                 <div className="absolute bottom-6 left-6 right-6">
                   <p className="[font-family:var(--font-display)] text-5xl leading-none text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)]">{project.title}</p>
                 </div>
