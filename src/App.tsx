@@ -5,6 +5,18 @@ const PixelSnow = lazy(() => import('./components/PixelSnow'))
 const ProfileCard = lazy(() => import('./components/ProfileCard'))
 const TechLogoLoop = lazy(() => import('./components/TechLogoLoop'))
 
+const strengths = [
+  { value: '5+', label: 'Project fullstack', desc: 'Dari landing page sampai dashboard dan auth.' },
+  { value: 'UI', label: 'Detail interface', desc: 'Bukan cuma jalan, tapi enak dilihat dan dipakai.' },
+  { value: 'API', label: 'Backend ready', desc: 'Auth, database, CRUD, dan flow data saya rapihin.' },
+]
+
+const services = [
+  { title: 'Fullstack Web App', desc: 'Saya bisa bantu bikin aplikasi web dari tampilan awal, login, dashboard, sampai database.' },
+  { title: 'Landing Page Premium', desc: 'Cocok buat produk, portfolio, brand, atau project yang butuh first impression kuat.' },
+  { title: 'UI Polish & Animation', desc: 'Micro interaction, scroll animation, glass effect, dark theme, dan detail kecil biar web terasa hidup.' },
+]
+
 const projects = [
   { title: 'KosJemberan', type: 'Fullstack Nextjs App', desc: 'Platform pencarian kos area Jember dengan list kos, filter, detail kos, dan informasi fasilitas.', detail: 'KosJemberan adalah platform pencarian kos berbasis web yang dibangun menggunakan Next.js untuk membantu pengguna menemukan kos di area Jember berdasarkan lokasi, harga, dan fasilitas. Platform ini juga membantu pemilik kos mempromosikan properti secara digital serta berpotensi menghasilkan pendapatan melalui listing premium dan layanan promosi online.', stack: 'Nextjs / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
   { title: 'SnackFlow', type: 'Fullstack Nextjs App', desc: 'Website penjualan snack dengan katalog, keranjang, checkout, dan dashboard admin.', detail: 'SnackFlow dibuat sebagai aplikasi fullstack Nextjs untuk mengelola alur toko snack dari sisi customer sampai admin. Fokusnya ada di tampilan katalog yang jelas, proses order yang gampang, dan dashboard admin untuk update produk serta pesanan.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/snackflow-cover.jpg', gallery: ['/projects/snackflow-cover.jpg'] },
@@ -58,6 +70,11 @@ function App() {
         <m.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300 md:text-5xl">Fullstack Developer</p>
           <h1 className="mx-auto max-w-5xl [font-family:var(--font-display)] text-[clamp(5rem,14vw,11.5rem)] font-normal leading-[0.78] text-white drop-shadow-[0_0_42px_rgba(94,234,212,0.22)] md:mx-0">CODING WITH LOVE</h1>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">Saya Reihan. Saya bikin web yang bukan cuma kelihatan keren di screenshot, tapi juga punya flow jelas, backend rapi, dan siap dipakai buat kebutuhan nyata.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
+            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-300 px-5 [font-family:var(--font-display)] text-2xl leading-none text-black no-underline shadow-2xl shadow-teal-300/20" href="#work" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Lihat Project</m.a>
+            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Ajak Kerja</m.a>
+          </div>
         </m.div>
 
         <m.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg  bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
@@ -71,15 +88,53 @@ function App() {
         </m.div>
       </section>
 
+      <m.section className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-4 pb-16 md:grid-cols-3" initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+        {strengths.map((item, index) => (
+          <m.div className="rounded-lg border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md" key={item.label} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.5, delay: index * 0.08 }}>
+            <p className="[font-family:var(--font-display)] text-5xl leading-none text-teal-300">{item.value}</p>
+            <h3 className="mt-3 text-lg font-semibold text-white">{item.label}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{item.desc}</p>
+          </m.div>
+        ))}
+      </m.section>
+
       <m.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">About Me</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I BUILD WEB THAT FEELS ALIVE</h2>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">WEB YANG PUNYA RASA, BUKAN CUMA HALAMAN</h2>
         </div>
-        <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
-          <p className="text-base leading-8 text-slate-300 md:text-lg">Saya fokus bikin website yang tampilannya kuat, flow-nya jelas, dan tetap nyaman dipakai. Bagian yang saya suka: ngerapihin detail UI, bikin interaksi kecil terasa halus, dan menyambungkan frontend ke backend sampai produknya beneran jalan.</p>
+        <div className="space-y-4">
+          <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
+            <p className="text-base leading-8 text-slate-300 md:text-lg">Saya suka ngebangun web dari dua sisi: tampilan yang niat dan sistem yang beneran jalan. Mulai dari auth, database, dashboard, sampai animasi kecil yang bikin user merasa websitenya hidup.</p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-teal-300/20 bg-teal-300/10 p-4">
+              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Yang saya kejar</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Clean UI, flow gampang, loading ringan, dan detail yang nggak asal tempel.</p>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-zinc-950/70 p-4">
+              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Cara kerja</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Ngerti masalahnya dulu, bikin struktur, baru polish sampai enak dipakai.</p>
+            </div>
+          </div>
         </div>
       </m.section>
+
+      <section className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] py-20">
+        <m.div className="mb-8 max-w-2xl" initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+          <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">What I Do</p>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I CAN HELP WITH</h2>
+        </m.div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {services.map((service, index) => (
+            <m.div className="group rounded-lg border border-white/10 bg-zinc-950/75 p-5 shadow-2xl shadow-black/20 transition hover:border-teal-300/50 hover:bg-zinc-900/80" key={service.title} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} whileHover={{ y: -6 }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.5, delay: index * 0.08 }}>
+              <span className="[font-family:var(--font-display)] text-4xl leading-none text-teal-300">0{index + 1}</span>
+              <h3 className="mt-5 text-xl font-semibold text-white">{service.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-400">{service.desc}</p>
+            </m.div>
+          ))}
+        </div>
+      </section>
 
       <section id="work" className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] py-24">
         <m.div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
@@ -87,7 +142,7 @@ function App() {
             <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
             <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Beberapa arah project yang cocok ditaruh di portfolio kamu. Nanti tinggal ganti title dan deskripsinya sesuai project asli.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Ini bukan cuma daftar tugas kuliah. Tiap project saya pakai buat latihan bikin produk yang punya masalah jelas, tampilan niat, dan sistem yang bisa dipakai.</p>
         </m.div>
 
         <m.div className="relative mb-10 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
@@ -133,7 +188,8 @@ function App() {
       <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Contact</p>
-          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">LET'S MAKE SOMETHING COOL</h2>
+          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">PUNYA IDE? GAS KITA BIKIN JADI WEB</h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">Kalau butuh website portfolio, landing page, dashboard, atau aplikasi fullstack kecil-menengah, saya bisa bantu dari bentuk ide sampai jadi tampilan yang siap dipamerin.</p>
           <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</m.a>
         </div>
       </m.section>
