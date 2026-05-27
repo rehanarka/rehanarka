@@ -1,29 +1,29 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, LazyMotion, domAnimation, m, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, LazyMotion, domAnimation, m, useScroll, useSpring, useTransform } from 'framer-motion'
 
 const PixelSnow = lazy(() => import('./components/PixelSnow'))
 const ProfileCard = lazy(() => import('./components/ProfileCard'))
 const TechLogoLoop = lazy(() => import('./components/TechLogoLoop'))
 
 const strengths = [
-  { value: '6+', label: 'Project web', desc: 'Dari landing page, dashboard, edukasi interaktif, sampai auth.' },
-  { value: 'UI', label: 'Detail interface', desc: 'Bukan cuma jalan, tapi enak dilihat dan dipakai.' },
-  { value: 'API', label: 'Backend ready', desc: 'Auth, database, CRUD, dan flow data saya rapihin.' },
+  { value: '6+', label: 'Project web', desc: 'Isinya campur: dashboard, landing page, auth, sampai web edukasi.' },
+  { value: 'UI', label: 'Detail tampilan', desc: 'Saya suka bikin UI yang rapi, nggak cuma asal bisa jalan.' },
+  { value: 'API', label: 'Backend juga', desc: 'CRUD, login, database, dan alur datanya tetap saya urus.' },
 ]
 
 const services = [
-  { title: 'Fullstack Web App', desc: 'Saya bisa bantu bikin aplikasi web dari tampilan awal, login, dashboard, sampai database.' },
-  { title: 'Landing Page Premium', desc: 'Cocok buat produk, portfolio, brand, atau project yang butuh first impression kuat.' },
-  { title: 'UI Polish & Animation', desc: 'Micro interaction, scroll animation, glass effect, dark theme, dan detail kecil biar web terasa hidup.' },
+  { title: 'Web App Fullstack', desc: 'Bikin web dari tampilan, login, dashboard, sampai database. Nggak berhenti di halaman depan.' },
+  { title: 'Landing Page', desc: 'Buat project, produk, atau portfolio yang butuh kesan pertama lebih niat.' },
+  { title: 'UI & Animasi', desc: 'Rapihin layout, spacing, hover, scroll animation, dan detail kecil yang bikin web lebih enak dilihat.' },
 ]
 
 const projects = [
-  { title: 'KosJemberan', type: 'Fullstack Nextjs App', desc: 'Platform pencarian kos area Jember dengan list kos, filter, detail kos, dan informasi fasilitas.', detail: 'KosJemberan adalah platform pencarian kos berbasis web yang dibangun menggunakan Next.js untuk membantu pengguna menemukan kos di area Jember berdasarkan lokasi, harga, dan fasilitas. Platform ini juga membantu pemilik kos mempromosikan properti secara digital serta berpotensi menghasilkan pendapatan melalui listing premium dan layanan promosi online.', stack: 'Nextjs / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
-  { title: 'SnackFlow', type: 'Fullstack Nextjs App', desc: 'Website penjualan snack dengan katalog, keranjang, checkout, dan dashboard admin.', detail: 'SnackFlow dibuat sebagai aplikasi fullstack Nextjs untuk mengelola alur toko snack dari sisi customer sampai admin. Fokusnya ada di tampilan katalog yang jelas, proses order yang gampang, dan dashboard admin untuk update produk serta pesanan.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/snackflow-cover.jpg', gallery: ['/projects/snackflow-cover.jpg'] },
-  { title: 'TokoFlora', type: 'Fullstack Nextjs App', desc: 'Sistem manajemen toko sembako untuk stok barang, transaksi, dan laporan toko.', detail: 'TokoFlora adalah aplikasi fullstack Nextjs untuk membantu pemilik toko mencatat produk, mengelola stok, melihat transaksi, dan membaca laporan sederhana. Project ini cocok ditonjolkan sebagai sistem operasional yang praktis dan dekat dengan kebutuhan bisnis harian.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(52,211,153,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/tokoflora-cover.jpg', gallery: ['/projects/tokoflora-cover.jpg'] },
-  { title: 'Monage', type: 'Fullstack Laravel App', desc: 'Aplikasi manajemen keuangan untuk mencatat pemasukan, pengeluaran, dan ringkasan saldo.', detail: 'Monage adalah aplikasi fullstack Laravel untuk membantu pengguna mencatat pemasukan, memantau pengeluaran, dan mengelola saldo harian. Project ini berfokus pada alur pencatatan transaksi yang sederhana, halaman autentikasi, dashboard ringkasan, serta tampilan transaksi agar kondisi keuangan lebih mudah dibaca.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)', cover: '/projects/monage-cover.jpg', gallery: ['/projects/monage-cover.jpg'] },
-  { title: 'Hitungin', type: 'Fullstack Fintech App', desc: 'Aplikasi fintech personal untuk mengatur budget sampai tanggal gajian berikutnya.', detail: 'Hitungin adalah aplikasi fintech personal untuk membantu pengguna mengatur uang sampai tanggal gajian berikutnya. Fitur utamanya meliputi login/register email, login Google, lupa password, setup budget bertahap, dashboard ringkasan keuangan, edit budget, target tabungan, pengeluaran tetap, tracker transaksi harian, kategori transaksi, analysis page untuk skor keuangan, alokasi pengeluaran, saran sederhana, edit profile, dan logout. Project ini dibangun dengan Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, Supabase Auth, Supabase Database/PostgreSQL, OAuth Google, dan password reset via SMTP.', stack: 'Next.js / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)', cover: '/projects/hitungin-cover.jpg', gallery: ['/projects/hitungin-cover.jpg'] },
-  { title: 'TALUNA', type: 'Interactive Education Website', desc: 'Website edukasi interaktif tentang tambang emas dan kelestarian lingkungan pesisir Banyuwangi.', detail: 'TALUNA adalah website edukasi interaktif berbasis React + Vite yang membahas hubungan antara aktivitas pertambangan emas dan kelestarian lingkungan pesisir Banyuwangi. Website ini dirancang sebagai media pembelajaran digital dengan visual modern, animasi interaktif, video background, marker informatif, modul materi, popup detail, serta akses menuju game quiz edukasi.', stack: 'React / Vite / Tailwind CSS', role: 'Frontend Developer', image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)', cover: '/projects/taluna-cover.jpg', gallery: ['/projects/taluna-cover.jpg'] },
+  { title: 'KosJemberan', type: 'Fullstack Nextjs App', desc: 'Web pencarian kos area Jember, lengkap dengan list, filter, detail harga, dan fasilitas.', detail: 'KosJemberan saya buat supaya orang bisa cari kos di Jember dengan lebih gampang. Di dalamnya ada list kos, filter, halaman detail, galeri foto, info harga, fasilitas, dan jarak kampus. Targetnya sederhana: user nggak perlu tanya-tanya terlalu banyak dulu buat tahu kos itu cocok atau nggak.', stack: 'Nextjs / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
+  { title: 'SnackFlow', type: 'Fullstack Nextjs App', desc: 'Web toko snack dengan katalog produk, keranjang, checkout, dan dashboard admin.', detail: 'SnackFlow berangkat dari kebutuhan toko kecil yang pengen jualan lebih rapi. User bisa lihat produk, masukin ke keranjang, lalu checkout. Dari sisi admin, produk dan pesanan bisa dikelola tanpa harus bongkar data manual.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/snackflow-cover.jpg', gallery: ['/projects/snackflow-cover.jpg'] },
+  { title: 'TokoFlora', type: 'Fullstack Nextjs App', desc: 'Aplikasi toko sembako untuk stok barang, transaksi, dan laporan sederhana.', detail: 'TokoFlora saya bikin untuk bantu pencatatan toko biar nggak terlalu bergantung ke catatan manual. Fokusnya ada di stok barang, transaksi, dan laporan yang gampang dibaca pemilik toko.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(52,211,153,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/tokoflora-cover.jpg', gallery: ['/projects/tokoflora-cover.jpg'] },
+  { title: 'Monage', type: 'Fullstack Laravel App', desc: 'Web catatan keuangan harian untuk pemasukan, pengeluaran, dan saldo.', detail: 'Monage adalah project Laravel untuk mencatat uang masuk dan keluar. Saya bikin alurnya simpel: tambah transaksi, lihat ringkasan, lalu cek kondisi saldo tanpa tampilan yang ribet.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)', cover: '/projects/monage-cover.jpg', gallery: ['/projects/monage-cover.jpg'] },
+  { title: 'Hitungin', type: 'Fullstack Fintech App', desc: 'Aplikasi budget pribadi buat ngatur uang sampai gajian berikutnya.', detail: 'Hitungin saya buat buat masalah yang cukup dekat: uang bulanan sering habis tanpa kerasa. User bisa setup budget, masukin pengeluaran tetap, pasang target tabungan, catat transaksi harian, dan lihat batas pengeluaran per hari. Ada juga halaman analisis buat kasih gambaran kebiasaan belanja user.', stack: 'Next.js / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)', cover: '/projects/hitungin-cover.jpg', gallery: ['/projects/hitungin-cover.jpg'] },
+  { title: 'TALUNA', type: 'Interactive Education Website', desc: 'Web edukasi interaktif tentang tambang emas dan pesisir Banyuwangi.', detail: 'TALUNA adalah web edukasi berbasis React + Vite. Isinya membahas hubungan tambang emas dengan lingkungan pesisir Banyuwangi. Saya bikin tampilannya seperti halaman eksplorasi: ada background video, marker informasi, materi, popup detail, dan akses ke quiz edukasi.', stack: 'React / Vite / Tailwind CSS', role: 'Frontend Developer', image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)', cover: '/projects/taluna-cover.jpg', gallery: ['/projects/taluna-cover.jpg'] },
 ]
 function App() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null)
@@ -31,10 +31,14 @@ function App() {
   const [loadEffects, setLoadEffects] = useState(false)
   const projectScrollerRef = useRef<HTMLDivElement | null>(null)
   const { scrollYProgress } = useScroll()
-  const heroTextY = useTransform(scrollYProgress, [0, 0.28], [0, -90])
-  const heroPhotoY = useTransform(scrollYProgress, [0, 0.28], [0, -110])
-  const heroPhotoOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0.18])
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.22], [1, 0.28])
+  const heroTextYRaw = useTransform(scrollYProgress, [0, 0.28], [0, -70])
+  const heroPhotoYRaw = useTransform(scrollYProgress, [0, 0.28], [0, -72])
+  const heroPhotoOpacityRaw = useTransform(scrollYProgress, [0, 0.24], [1, 0.56])
+  const heroOpacityRaw = useTransform(scrollYProgress, [0, 0.24], [1, 0.5])
+  const heroTextY = useSpring(heroTextYRaw, { stiffness: 90, damping: 24, mass: 0.35 })
+  const heroPhotoY = useSpring(heroPhotoYRaw, { stiffness: 90, damping: 24, mass: 0.35 })
+  const heroPhotoOpacity = useSpring(heroPhotoOpacityRaw, { stiffness: 110, damping: 26, mass: 0.28 })
+  const heroOpacity = useSpring(heroOpacityRaw, { stiffness: 110, damping: 26, mass: 0.28 })
   const handleProjectScroll = () => {
     const scroller = projectScrollerRef.current
     if (!scroller) return
@@ -61,8 +65,8 @@ function App() {
           PORTO
         </a>
         <div className="flex gap-5">
-          <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#work">Work</a>
           <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#about">About</a>
+          <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#work">Work</a>
           <a className="[font-family:var(--font-display)] text-2xl text-slate-100 no-underline transition-colors hover:text-teal-300" href="#contact">Contact</a>
         </div>
       </m.nav>
@@ -71,21 +75,17 @@ function App() {
         <m.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300 md:text-5xl">Fullstack Developer</p>
           <h1 className="mx-auto max-w-5xl [font-family:var(--font-display)] text-[clamp(5rem,14vw,11.5rem)] font-normal leading-[0.78] text-white drop-shadow-[0_0_42px_rgba(94,234,212,0.22)] md:mx-0">CODING WITH LOVE</h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">Saya Reihan. Saya bikin web yang bukan cuma kelihatan keren di screenshot, tapi juga punya flow jelas, backend rapi, dan siap dipakai buat kebutuhan nyata.</p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">Saya Reihan. Saya suka bikin web yang tampilannya niat, alurnya enak, dan bagian belakangnya tetap rapi. Bukan cuma bagus di screenshot.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-300 px-5 [font-family:var(--font-display)] text-2xl leading-none text-black no-underline shadow-2xl shadow-teal-300/20" href="#work" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Lihat Project</m.a>
-            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Ajak Kerja</m.a>
+            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Ngobrol Dulu</m.a>
           </div>
         </m.div>
 
-        <m.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg  bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, scale: 0.92, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
-          {loadEffects ? (
-            <Suspense fallback={<div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>}>
-            <ProfileCard name="Reihan Arka Permana" title='' handle="javicodes" status="Online" contactText="Contact Me" avatarUrl="/Foto.jpeg" miniAvatarUrl="/Foto.jpeg" showUserInfo={false} enableTilt={true} enableMobileTilt={false} onContactClick={() => console.log('Contact clicked')} behindGlowColor="rgba(94, 234, 212, 0.67)" behindGlowSize="55%" iconUrl="/assets/demo/iconpattern.png" behindGlowEnabled innerGradient="linear-gradient(145deg,rgba(94,234,212,0.32) 0%,rgba(20,184,166,0.18) 48%,rgba(255,255,255,0.06) 100%)"/>
-            </Suspense>
-          ) : (
-            <div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/Foto.jpeg" alt="Reihan Arka Permana" /></div>
-          )}
+        <m.div className="relative mx-auto aspect-4/5 w-[min(360px,82vw)] rounded-lg bg-zinc-950/45 p-3 shadow-2xl shadow-teal-300/10 backdrop-blur-xl" style={{ y: heroPhotoY, opacity: heroPhotoOpacity }} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}>
+          <Suspense fallback={<div className="grid h-full place-items-center overflow-hidden rounded-lg border border-teal-300/20 bg-zinc-950"><img className="h-full w-full object-cover" src="/profile-new.jpeg" alt="Reihan Arka Permana" /></div>}>
+            <ProfileCard name="Reihan Arka Permana" title='' handle="javicodes" status="Online" contactText="Contact Me" avatarUrl="/profile-new.jpeg" miniAvatarUrl="/profile-new.jpeg" showUserInfo={false} enableTilt={true} enableMobileTilt={false} onContactClick={() => console.log('Contact clicked')} behindGlowColor="rgba(94, 234, 212, 0.67)" behindGlowSize="55%" iconUrl="/assets/demo/iconpattern.png" behindGlowEnabled innerGradient="linear-gradient(145deg,rgba(94,234,212,0.32) 0%,rgba(20,184,166,0.18) 48%,rgba(255,255,255,0.06) 100%)"/>
+          </Suspense>
         </m.div>
       </section>
 
@@ -102,20 +102,20 @@ function App() {
       <m.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">About Me</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">WEB YANG PUNYA RASA, BUKAN CUMA HALAMAN</h2>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">SAYA SUKA WEB YANG KERASA NIAT</h2>
         </div>
         <div className="space-y-4">
           <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
-            <p className="text-base leading-8 text-slate-300 md:text-lg">Saya suka ngebangun web dari dua sisi: tampilan yang niat dan sistem yang beneran jalan. Mulai dari auth, database, dashboard, sampai animasi kecil yang bikin user merasa websitenya hidup.</p>
+            <p className="text-base leading-8 text-slate-300 md:text-lg">Buat saya, web yang bagus itu bukan cuma warna dan animasi. User harus ngerti harus klik apa, datanya jalan, dan tiap bagian terasa dipikirin.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-teal-300/20 bg-teal-300/10 p-4">
               <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Yang saya kejar</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Clean UI, flow gampang, loading ringan, dan detail yang nggak asal tempel.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Layout rapi, teks jelas, gerakannya halus, dan nggak bikin user mikir terlalu lama.</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-zinc-950/70 p-4">
               <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Cara kerja</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Ngerti masalahnya dulu, bikin struktur, baru polish sampai enak dipakai.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Cari masalahnya dulu, susun fiturnya, baru masuk ke tampilan dan animasi.</p>
             </div>
           </div>
         </div>
@@ -123,8 +123,8 @@ function App() {
 
       <section className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] py-20">
         <m.div className="mb-8 max-w-2xl" initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
-          <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">What I Do</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I CAN HELP WITH</h2>
+          <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Yang Bisa Saya Bantu</p>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">DARI IDE SAMPAI JADI WEB</h2>
         </m.div>
         <div className="grid gap-4 md:grid-cols-3">
           {services.map((service, index) => (
@@ -143,7 +143,7 @@ function App() {
             <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
             <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Ini bukan cuma daftar tugas kuliah. Tiap project saya pakai buat latihan bikin produk yang punya masalah jelas, tampilan niat, dan sistem yang bisa dipakai.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Beberapa project yang pernah saya kerjain. Ada yang fokus ke bisnis kecil, keuangan, edukasi, sampai pencarian kos.</p>
         </m.div>
 
         <m.div className="relative mb-10 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
@@ -189,9 +189,9 @@ function App() {
       <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Contact</p>
-          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">PUNYA IDE? GAS KITA BIKIN JADI WEB</h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">Kalau butuh website portfolio, landing page, dashboard, atau aplikasi fullstack kecil-menengah, saya bisa bantu dari bentuk ide sampai jadi tampilan yang siap dipamerin.</p>
-          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</m.a>
+          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">ADA PROJECT? CERITA AJA DULU</h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">Kalau butuh landing page, dashboard, portfolio, atau web app kecil-menengah, kita bisa mulai dari ngobrolin kebutuhannya dulu.</p>
+          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Saya</m.a>
         </div>
       </m.section>
 

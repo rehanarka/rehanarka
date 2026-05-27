@@ -4,9 +4,6 @@ import './ProfileCard.css';
 const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)';
 
 const ANIMATION_CONFIG = {
-  INITIAL_DURATION: 1200,
-  INITIAL_X_OFFSET: 70,
-  INITIAL_Y_OFFSET: 60,
   DEVICE_BETA_OFFSET: 20,
   ENTER_TRANSITION_MS: 180
 };
@@ -54,10 +51,7 @@ const ProfileCardComponent = ({
     let targetX = 0;
     let targetY = 0;
 
-    const DEFAULT_TAU = 0.14;
-    const INITIAL_TAU = 0.6;
-    let initialUntil = 0;
-
+    const DEFAULT_TAU = 0.22;
     const setVarsFromXY = (x, y) => {
       const shell = shellRef.current;
       const wrap = wrapRef.current;
@@ -80,8 +74,8 @@ const ProfileCardComponent = ({
         '--pointer-from-center': `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`,
         '--pointer-from-top': `${percentY / 100}`,
         '--pointer-from-left': `${percentX / 100}`,
-        '--rotate-x': `${round(-(centerX / 5))}deg`,
-        '--rotate-y': `${round(centerY / 4)}deg`
+        '--rotate-x': `${round(-(centerX / 12))}deg`,
+        '--rotate-y': `${round(centerY / 10)}deg`
       };
 
       for (const [k, v] of Object.entries(properties)) wrap.style.setProperty(k, v);
@@ -93,7 +87,7 @@ const ProfileCardComponent = ({
       const dt = (ts - lastTs) / 1000;
       lastTs = ts;
 
-      const tau = ts < initialUntil ? INITIAL_TAU : DEFAULT_TAU;
+      const tau = DEFAULT_TAU;
       const k = 1 - Math.exp(-dt / tau);
 
       currentX += (targetX - currentX) * k;
@@ -103,7 +97,7 @@ const ProfileCardComponent = ({
 
       const stillFar = Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05;
 
-      if (stillFar || document.hasFocus()) {
+      if (stillFar) {
         rafId = requestAnimationFrame(step);
       } else {
         running = false;
@@ -137,10 +131,6 @@ const ProfileCardComponent = ({
         const shell = shellRef.current;
         if (!shell) return;
         this.setTarget(shell.clientWidth / 2, shell.clientHeight / 2);
-      },
-      beginInitial(durationMs) {
-        initialUntil = performance.now() + durationMs;
-        start();
       },
       getCurrent() {
         return { x: currentX, y: currentY, tx: targetX, ty: targetY };
@@ -262,11 +252,7 @@ const ProfileCardComponent = ({
     };
     shell.addEventListener('click', handleClick);
 
-    const initialX = (shell.clientWidth || 0) - ANIMATION_CONFIG.INITIAL_X_OFFSET;
-    const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
-    tiltEngine.setImmediate(initialX, initialY);
-    tiltEngine.toCenter();
-    tiltEngine.beginInitial(ANIMATION_CONFIG.INITIAL_DURATION);
+    tiltEngine.setImmediate(shell.clientWidth / 2, shell.clientHeight / 2);
 
     return () => {
       shell.removeEventListener('pointerenter', pointerEnterHandler);
