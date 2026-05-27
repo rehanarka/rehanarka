@@ -6,24 +6,24 @@ const ProfileCard = lazy(() => import('./components/ProfileCard'))
 const TechLogoLoop = lazy(() => import('./components/TechLogoLoop'))
 
 const strengths = [
-  { value: '6+', label: 'Project web', desc: 'Isinya campur: dashboard, landing page, auth, sampai web edukasi.' },
-  { value: 'UI', label: 'Detail tampilan', desc: 'Saya suka bikin UI yang rapi, nggak cuma asal bisa jalan.' },
-  { value: 'API', label: 'Backend juga', desc: 'CRUD, login, database, dan alur datanya tetap saya urus.' },
+  { value: '10+', label: 'Web projects', desc: 'A mix of dashboards, landing pages, auth flows, and interactive learning sites.' },
+  { value: 'UI', label: 'Interface details', desc: 'I care about layouts that feel clean, not just pages that technically work.' },
+  { value: 'API', label: 'Backend too', desc: 'CRUD, auth, databases, and data flow are part of the work.' },
 ]
 
 const services = [
-  { title: 'Web App Fullstack', desc: 'Bikin web dari tampilan, login, dashboard, sampai database. Nggak berhenti di halaman depan.' },
-  { title: 'Landing Page', desc: 'Buat project, produk, atau portfolio yang butuh kesan pertama lebih niat.' },
-  { title: 'UI & Animasi', desc: 'Rapihin layout, spacing, hover, scroll animation, dan detail kecil yang bikin web lebih enak dilihat.' },
+  { title: 'Fullstack Web Apps', desc: 'From interface, login, and dashboard to the database behind it.' },
+  { title: 'Landing Pages', desc: 'For projects, products, or portfolios that need a stronger first impression.' },
+  { title: 'UI & Motion', desc: 'Layout, spacing, hover states, scroll motion, and the small details that make a site feel better.' },
 ]
 
 const projects = [
-  { title: 'KosJemberan', type: 'Fullstack Nextjs App', desc: 'Web pencarian kos area Jember, lengkap dengan list, filter, detail harga, dan fasilitas.', detail: 'KosJemberan saya buat supaya orang bisa cari kos di Jember dengan lebih gampang. Di dalamnya ada list kos, filter, halaman detail, galeri foto, info harga, fasilitas, dan jarak kampus. Targetnya sederhana: user nggak perlu tanya-tanya terlalu banyak dulu buat tahu kos itu cocok atau nggak.', stack: 'Nextjs / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
-  { title: 'SnackFlow', type: 'Fullstack Nextjs App', desc: 'Web toko snack dengan katalog produk, keranjang, checkout, dan dashboard admin.', detail: 'SnackFlow berangkat dari kebutuhan toko kecil yang pengen jualan lebih rapi. User bisa lihat produk, masukin ke keranjang, lalu checkout. Dari sisi admin, produk dan pesanan bisa dikelola tanpa harus bongkar data manual.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/snackflow-cover.jpg', gallery: ['/projects/snackflow-cover.jpg'] },
-  { title: 'TokoFlora', type: 'Fullstack Nextjs App', desc: 'Aplikasi toko sembako untuk stok barang, transaksi, dan laporan sederhana.', detail: 'TokoFlora saya bikin untuk bantu pencatatan toko biar nggak terlalu bergantung ke catatan manual. Fokusnya ada di stok barang, transaksi, dan laporan yang gampang dibaca pemilik toko.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(52,211,153,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/tokoflora-cover.jpg', gallery: ['/projects/tokoflora-cover.jpg'] },
-  { title: 'Monage', type: 'Fullstack Laravel App', desc: 'Web catatan keuangan harian untuk pemasukan, pengeluaran, dan saldo.', detail: 'Monage adalah project Laravel untuk mencatat uang masuk dan keluar. Saya bikin alurnya simpel: tambah transaksi, lihat ringkasan, lalu cek kondisi saldo tanpa tampilan yang ribet.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)', cover: '/projects/monage-cover.jpg', gallery: ['/projects/monage-cover.jpg'] },
-  { title: 'Hitungin', type: 'Fullstack Fintech App', desc: 'Aplikasi budget pribadi buat ngatur uang sampai gajian berikutnya.', detail: 'Hitungin saya buat buat masalah yang cukup dekat: uang bulanan sering habis tanpa kerasa. User bisa setup budget, masukin pengeluaran tetap, pasang target tabungan, catat transaksi harian, dan lihat batas pengeluaran per hari. Ada juga halaman analisis buat kasih gambaran kebiasaan belanja user.', stack: 'Next.js / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)', cover: '/projects/hitungin-cover.jpg', gallery: ['/projects/hitungin-cover.jpg'] },
-  { title: 'TALUNA', type: 'Interactive Education Website', desc: 'Web edukasi interaktif tentang tambang emas dan pesisir Banyuwangi.', detail: 'TALUNA adalah web edukasi berbasis React + Vite. Isinya membahas hubungan tambang emas dengan lingkungan pesisir Banyuwangi. Saya bikin tampilannya seperti halaman eksplorasi: ada background video, marker informasi, materi, popup detail, dan akses ke quiz edukasi.', stack: 'React / Vite / Tailwind CSS', role: 'Frontend Developer', image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)', cover: '/projects/taluna-cover.jpg', gallery: ['/projects/taluna-cover.jpg'] },
+  { title: 'KosJemberan', type: 'Fullstack Nextjs App', desc: 'A boarding house search platform for Jember, with listings, filters, pricing, and facility details.', detail: 'KosJemberan was built to make finding a boarding house in Jember less tiring. It includes listings, filters, detail pages, photo galleries, pricing, facilities, and nearby campus info. The goal is simple: users should know whether a place fits them before asking too many questions.', stack: 'Nextjs / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/kosjemberan-cover.jpg', gallery: ['/projects/kosjemberan-showcase.jpg'] },
+  { title: 'SnackFlow', type: 'Fullstack Nextjs App', desc: 'A snack store website with product catalog, cart, checkout, and admin dashboard.', detail: 'SnackFlow started from a simple idea: helping a small store handle orders more neatly. Customers can browse products, add items to cart, and checkout. Admins can manage products and orders without digging through raw data.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/snackflow-cover.jpg', gallery: ['/projects/snackflow-cover.jpg'] },
+  { title: 'TokoFlora', type: 'Fullstack Nextjs App', desc: 'A store management app for stock, transactions, and simple reports.', detail: 'TokoFlora helps small store owners move away from messy manual notes. The main focus is stock tracking, transactions, and reports that are easy for the owner to read.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(52,211,153,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)', cover: '/projects/tokoflora-cover.jpg', gallery: ['/projects/tokoflora-cover.jpg'] },
+  { title: 'Monage', type: 'Fullstack Laravel App', desc: 'A daily finance tracker for income, expenses, and balance.', detail: 'Monage is a Laravel project for tracking money in and out. I kept the flow simple: add a transaction, check the summary, and understand the current balance without a complicated screen.', stack: 'Laravel / Blade / MySQL', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)', cover: '/projects/monage-cover.jpg', gallery: ['/projects/monage-cover.jpg'] },
+  { title: 'Hitungin', type: 'Fullstack Fintech App', desc: 'A personal budgeting app to manage money until the next payday.', detail: 'Hitungin came from a very real problem: monthly money can disappear without warning. Users can set a budget, add fixed expenses, create a saving target, track daily transactions, and see their daily spending limit. There is also an analysis page to help users understand their spending habits.', stack: 'Next.js / TypeScript / Supabase', role: 'Fullstack Developer', image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)', cover: '/projects/hitungin-cover.jpg', gallery: ['/projects/hitungin-cover.jpg'] },
+  { title: 'TALUNA', type: 'Interactive Education Website', desc: 'An interactive learning site about gold mining and the Banyuwangi coast.', detail: 'TALUNA is an educational website built with React + Vite. It explores the connection between gold mining and the coastal environment in Banyuwangi. I designed it like an exploration page, with a video background, information markers, learning modules, detail popups, and access to an educational quiz.', stack: 'React / Vite / Tailwind CSS', role: 'Frontend Developer', image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)', cover: '/projects/taluna-cover.jpg', gallery: ['/projects/taluna-cover.jpg'] },
 ]
 function App() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null)
@@ -75,10 +75,10 @@ function App() {
         <m.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300 md:text-5xl">Fullstack Developer</p>
           <h1 className="mx-auto max-w-5xl [font-family:var(--font-display)] text-[clamp(5rem,14vw,11.5rem)] font-normal leading-[0.78] text-white drop-shadow-[0_0_42px_rgba(94,234,212,0.22)] md:mx-0">CODING WITH LOVE</h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">Saya Reihan. Saya suka bikin web yang tampilannya niat, alurnya enak, dan bagian belakangnya tetap rapi. Bukan cuma bagus di screenshot.</p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">I’m Reihan. I like building websites that look intentional, feel easy to use, and still have a clean system behind them. Not just something that looks good in a screenshot.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-300 px-5 [font-family:var(--font-display)] text-2xl leading-none text-black no-underline shadow-2xl shadow-teal-300/20" href="#work" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Lihat Project</m.a>
-            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Ngobrol Dulu</m.a>
+            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-300 px-5 [font-family:var(--font-display)] text-2xl leading-none text-black no-underline shadow-2xl shadow-teal-300/20" href="#work" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>See Projects</m.a>
+            <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Let’s Talk</m.a>
           </div>
         </m.div>
 
@@ -102,20 +102,20 @@ function App() {
       <m.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">About Me</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">SAYA SUKA WEB YANG KERASA NIAT</h2>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I LIKE WEBSITES THAT FEEL INTENTIONAL</h2>
         </div>
         <div className="space-y-4">
           <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
-            <p className="text-base leading-8 text-slate-300 md:text-lg">Buat saya, web yang bagus itu bukan cuma warna dan animasi. User harus ngerti harus klik apa, datanya jalan, dan tiap bagian terasa dipikirin.</p>
+            <p className="text-base leading-8 text-slate-300 md:text-lg">For me, a good website is not just colors and animation. People should know what to click, the data should work, and every section should feel like it was made with care.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-teal-300/20 bg-teal-300/10 p-4">
-              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Yang saya kejar</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Layout rapi, teks jelas, gerakannya halus, dan nggak bikin user mikir terlalu lama.</p>
+              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">What I aim for</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Clean layout, clear copy, smooth motion, and pages that don’t make users think too hard.</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-zinc-950/70 p-4">
-              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Cara kerja</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Cari masalahnya dulu, susun fiturnya, baru masuk ke tampilan dan animasi.</p>
+              <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">How I work</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Understand the problem first, shape the features, then polish the interface and motion.</p>
             </div>
           </div>
         </div>
@@ -123,8 +123,8 @@ function App() {
 
       <section className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] py-20">
         <m.div className="mb-8 max-w-2xl" initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
-          <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Yang Bisa Saya Bantu</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">DARI IDE SAMPAI JADI WEB</h2>
+          <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">What I Can Help With</p>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">FROM IDEA TO WORKING WEBSITE</h2>
         </m.div>
         <div className="grid gap-4 md:grid-cols-3">
           {services.map((service, index) => (
@@ -143,7 +143,7 @@ function App() {
             <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
             <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Beberapa project yang pernah saya kerjain. Ada yang fokus ke bisnis kecil, keuangan, edukasi, sampai pencarian kos.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">A few projects I’ve worked on, from small business tools and finance apps to interactive education and boarding house search.</p>
         </m.div>
 
         <m.div className="relative mb-10 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
@@ -189,9 +189,9 @@ function App() {
       <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Contact</p>
-          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">ADA PROJECT? CERITA AJA DULU</h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">Kalau butuh landing page, dashboard, portfolio, atau web app kecil-menengah, kita bisa mulai dari ngobrolin kebutuhannya dulu.</p>
-          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Saya</m.a>
+          <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">GOT AN IDEA? TELL ME FIRST</h2>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">If you need a landing page, dashboard, portfolio, or a small-to-mid web app, we can start by talking through what you actually need.</p>
+          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</m.a>
         </div>
       </m.section>
 
