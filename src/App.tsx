@@ -1,20 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { AnimatePresence, LazyMotion, domAnimation, m, useScroll, useSpring, useTransform } from 'framer-motion'
 
 const PixelSnow = lazy(() => import('./components/PixelSnow'))
 const ProfileCard = lazy(() => import('./components/ProfileCard'))
 const TechLogoLoop = lazy(() => import('./components/TechLogoLoop'))
 
+const contactEmail = 'rehanarka35@gmail.com'
+
 const strengths = [
-  { value: '10+', label: 'Web projects', desc: 'A mix of dashboards, landing pages, auth flows, and interactive learning sites.' },
-  { value: 'UI', label: 'Interface details', desc: 'I care about layouts that feel clean, not just pages that technically work.' },
-  { value: 'API', label: 'Backend too', desc: 'CRUD, auth, databases, and data flow are part of the work.' },
+  { value: '10+', label: 'Web projects', desc: 'Built multiple web projects with focus on frontend interaction, backend systems, and clean user experience.' },
+  { value: 'UI', label: 'Thoughtful interface', desc: 'I like clean layouts, clear spacing, and screens that feel easy to use.' },
+  { value: 'API', label: 'System behind it', desc: 'I also handle auth, CRUD, databases, and the data flow behind the UI.' },
 ]
 
 const services = [
-  { title: 'Fullstack Web Apps', desc: 'From interface, login, and dashboard to the database behind it.' },
-  { title: 'Landing Pages', desc: 'For projects, products, or portfolios that need a stronger first impression.' },
-  { title: 'UI & Motion', desc: 'Layout, spacing, hover states, scroll motion, and the small details that make a site feel better.' },
+  { title: 'Web Application Development', desc: 'Developing modern fullstack applications with responsive frontend, backend architecture, and database integration.' },
+  { title: 'Frontend & Interaction', desc: 'Crafting clean interfaces, smooth animations, and user-focused experiences across devices.' },
+  { title: 'Problem Solving Through Technology', desc: 'Building digital solutions that are not only visually appealing, but also functional and meaningful for users.' },
 ]
 
 const projects = [
@@ -29,6 +32,7 @@ function App() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null)
   const [projectScrollProgress, setProjectScrollProgress] = useState(0)
   const [loadEffects, setLoadEffects] = useState(false)
+  const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' })
   const projectScrollerRef = useRef<HTMLDivElement | null>(null)
   const { scrollYProgress } = useScroll()
   const heroTextYRaw = useTransform(scrollYProgress, [0, 0.28], [0, -70])
@@ -49,6 +53,20 @@ function App() {
     const id = window.setTimeout(() => setLoadEffects(true), 1200)
     return () => window.clearTimeout(id)
   }, [])
+  const handleContactChange = (field: keyof typeof contactForm, value: string) => {
+    setContactForm((current) => ({ ...current, [field]: value }))
+  }
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const subject = encodeURIComponent(`Portfolio message from ${contactForm.name || 'visitor'}`)
+    const body = encodeURIComponent([
+      `Name: ${contactForm.name || '-'}`,
+      `Email: ${contactForm.email || '-'}`,
+      '',
+      contactForm.message || 'Hi Reihan, I want to talk about a project.',
+    ].join('\n'))
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`
+  }
 
   return (
     <LazyMotion features={domAnimation}>
@@ -75,7 +93,7 @@ function App() {
         <m.div style={{ y: heroTextY, opacity: heroOpacity }} initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.1 }}>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300 md:text-5xl">Fullstack Developer</p>
           <h1 className="mx-auto max-w-5xl [font-family:var(--font-display)] text-[clamp(5rem,14vw,11.5rem)] font-normal leading-[0.78] text-white drop-shadow-[0_0_42px_rgba(94,234,212,0.22)] md:mx-0">CODING WITH LOVE</h1>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">I’m Reihan. I like building websites that look intentional, feel easy to use, and still have a clean system behind them. Not just something that looks good in a screenshot.</p>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0 md:text-lg">I like building websites from start to finish — designing the interface, connecting the backend, and making sure everything works smoothly for users.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
             <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-300 px-5 [font-family:var(--font-display)] text-2xl leading-none text-black no-underline shadow-2xl shadow-teal-300/20" href="#work" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>See Projects</m.a>
             <m.a className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-5 [font-family:var(--font-display)] text-2xl leading-none text-white no-underline backdrop-blur-md" href="#contact" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Let’s Talk</m.a>
@@ -102,20 +120,20 @@ function App() {
       <m.section id="about" className="relative z-10 mx-auto grid w-[min(1100px,calc(100%-32px))] gap-6 py-24 md:grid-cols-[0.9fr_1.1fr] md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">About Me</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">I LIKE WEBSITES THAT FEEL INTENTIONAL</h2>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">  I BUILD WEBSITES THAT FEEL ALIVE</h2>
         </div>
         <div className="space-y-4">
           <div className="rounded-lg border border-white/10 bg-white/[0.04] p-6 backdrop-blur-md">
-            <p className="text-base leading-8 text-slate-300 md:text-lg">For me, a good website is not just colors and animation. People should know what to click, the data should work, and every section should feel like it was made with care.</p>
+            <p className="text-base leading-8 text-slate-300 md:text-lg">Hi, I’m Arka, an active Information Systems student at Universitas Jember who enjoys building websites and web applications by focusing on user needs and solving real problems. I like creating interfaces that feel clear and easy to use, while also making sure the system behind them works properly and helps users interact more comfortably and efficiently.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border border-teal-300/20 bg-teal-300/10 p-4">
               <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">What I aim for</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Clean layout, clear copy, smooth motion, and pages that don’t make users think too hard.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">Websites that are easy to understand, comfortable to use, and able to solve user problems in a simple and clear way.</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-zinc-950/70 p-4">
               <p className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">How I work</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Understand the problem first, shape the features, then polish the interface and motion.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">I start by understanding what users actually need, then build the system and interface step by step to create a smoother and more useful experience.</p>
             </div>
           </div>
         </div>
@@ -143,7 +161,7 @@ function App() {
             <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
             <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">A few projects I’ve worked on, from small business tools and finance apps to interactive education and boarding house search.</p>
+          <p className="max-w-md text-sm leading-7 text-slate-400 md:text-base">Turning ideas into functional and meaningful web experiences.</p>
         </m.div>
 
         <m.div className="relative mb-10 flex h-28 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-zinc-950/40 backdrop-blur-md" initial={{ opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.65 }}>
@@ -186,13 +204,30 @@ function App() {
         </div>
       </section>
 
-      <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] place-items-center py-24 text-center" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
+      <m.section id="contact" className="relative z-10 mx-auto grid min-h-[70svh] w-[min(1100px,calc(100%-32px))] gap-8 py-24 text-center md:grid-cols-[0.9fr_1.1fr] md:items-center md:text-left" initial={{ opacity: 0, scale: 0.92, filter: 'blur(12px)' }} whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Contact</p>
           <h2 className="mx-auto max-w-4xl [font-family:var(--font-display)] text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.8] text-white">GOT AN IDEA? TELL ME FIRST</h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300">If you need a landing page, dashboard, portfolio, or a small-to-mid web app, we can start by talking through what you actually need.</p>
-          <m.a className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black no-underline shadow-2xl shadow-teal-300/20" href="mailto:hello@example.com" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Email Me</m.a>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-300 md:mx-0">Open to building modern websites and web applications with clean design, smooth interaction, and functional systems.</p>
         </div>
+        <m.form className="rounded-lg border border-white/10 bg-zinc-950/75 p-5 text-left shadow-2xl shadow-black/25 backdrop-blur-md" onSubmit={handleContactSubmit} initial={{ opacity: 0, y: 36 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.35 }} transition={{ duration: 0.6, ease: 'easeOut' }}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Name</span>
+              <input className="mt-2 h-12 w-full rounded-lg border border-white/10 bg-black/45 px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-teal-300/70" type="text" value={contactForm.name} onChange={(event) => handleContactChange('name', event.target.value)} placeholder="Your name" />
+            </label>
+            <label className="block">
+              <span className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Email</span>
+              <input className="mt-2 h-12 w-full rounded-lg border border-white/10 bg-black/45 px-4 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-teal-300/70" type="email" value={contactForm.email} onChange={(event) => handleContactChange('email', event.target.value)} placeholder="you@email.com" />
+            </label>
+          </div>
+          <label className="mt-4 block">
+            <span className="[font-family:var(--font-display)] text-2xl leading-none text-teal-300">Message</span>
+            <textarea className="mt-2 min-h-36 w-full resize-none rounded-lg border border-white/10 bg-black/45 px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-slate-600 focus:border-teal-300/70" value={contactForm.message} onChange={(event) => handleContactChange('message', event.target.value)} placeholder="Tell me about your project..." />
+          </label>
+          <m.button className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black shadow-2xl shadow-teal-300/20 sm:w-auto" type="submit" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Send Message</m.button>
+          <p className="mt-4 text-xs leading-5 text-slate-500">This opens your email app with the message already filled in.</p>
+        </m.form>
       </m.section>
 
       <AnimatePresence>
