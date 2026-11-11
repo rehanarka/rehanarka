@@ -11,7 +11,7 @@ export const socials: { label: string; icon: SocialIcon; href: string }[] = [
 ]
 
 export const strengths = [
-  { value: '9', label: 'Projects shipped', desc: 'Boarding-house search, attendance tracking, store tools, budgeting. Most of them built solo, from scratch.' },
+  { value: '10', label: 'Projects shipped', desc: 'Boarding-house search, attendance tracking, store tools, budgeting, an NFC review card. Most of them built solo, from scratch.' },
   { value: 'UI', label: 'Frontend', desc: "I care about spacing, hierarchy, and screens you don't have to think about. If an element isn't useful, it goes." },
   { value: 'API', label: 'Backend', desc: 'Auth, CRUD, databases, and how data moves between them. The part users never see but always feel.' },
 ]
@@ -75,6 +75,19 @@ export const projects: Project[] = [
     cover: '/projects/schooltech-cover.png',
     gallery: ['/projects/schooltech.png'],
     url: '',
+  },
+  {
+    title: 'Reviu',
+    type: 'NFC + QR Product',
+    team: 'Client Project',
+    desc: 'An NFC and QR card that sends customers straight to a business Google review page.',
+    detail: 'Reviu is a physical card with a QR code and an NFC tag. A customer taps or scans it and lands directly on the shop Google review page, with no app and nothing to type. The destination lives in a dashboard, not on the card, so the printed code keeps working even when the link changes. The product is sold and already used by several UMKM.',
+    stack: 'NFC / QR / Web App',
+    role: 'Product Developer',
+    image: 'linear-gradient(135deg,rgba(47,95,232,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#16255a,#020617)',
+    cover: '/projects/reviu-site.png',
+    gallery: ['/projects/reviu-site.png', '/projects/reviu-card.jpg'],
+    url: 'https://reviu-pink.vercel.app',
   },
   {
     title: 'SnackFlow',
