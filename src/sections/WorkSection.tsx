@@ -3,6 +3,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { projects, type Project } from '../data/portfolio'
 import { useHorizontalScrollProgress } from '../hooks/useHorizontalScrollProgress'
 import { useIdleReady } from '../hooks/useIdleReady'
+import RevealText from '../components/RevealText'
 import ProjectCard from '../components/ProjectCard'
 import ProjectModal from '../components/ProjectModal'
 
@@ -18,7 +19,7 @@ export default function WorkSection() {
       <m.div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end" initial={{ opacity: 0, y: 70, filter: 'blur(10px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.75, ease: 'easeOut' }}>
         <div>
           <p className="mb-3 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">Selected Work</p>
-          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white">PROJECTS</h2>
+          <h2 className="[font-family:var(--font-display)] text-[clamp(3.5rem,8vw,7rem)] font-normal leading-[0.82] text-white"><RevealText text="PROJECTS" /></h2>
         </div>
         <p className="max-w-md text-sm leading-7 text-slate-300 md:text-base">A few things I’ve built and shipped, each one made to solve a real problem.</p>
       </m.div>

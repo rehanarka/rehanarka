@@ -14,14 +14,15 @@ export default function ContactForm() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const subject = encodeURIComponent(`Portfolio message from ${form.name || 'visitor'}`)
-    const body = encodeURIComponent([
+    const subject = `Portfolio message from ${form.name || 'visitor'}`
+    const body = [
       `Name: ${form.name || '-'}`,
       `Email: ${form.email || '-'}`,
       '',
       form.message || 'Hi Reihan, I want to talk about a project.',
-    ].join('\n'))
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`
+    ].join('\n')
+    const query = new URLSearchParams({ view: 'cm', fs: '1', to: contactEmail, su: subject, body })
+    window.open(`https://mail.google.com/mail/?${query}`, '_blank', 'noopener,noreferrer')
     setForm(emptyForm)
   }
 
@@ -42,7 +43,7 @@ export default function ContactForm() {
         <textarea className="mt-2 min-h-36 w-full resize-none rounded-lg border border-white/10 bg-black/45 px-4 py-3 text-sm leading-6 text-white outline-none transition placeholder:text-slate-400 focus:border-teal-300/70" name="message" required value={form.message} onChange={(event) => handleChange('message', event.target.value)} placeholder="Tell me about your project..." />
       </label>
       <m.button className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-teal-300/60 bg-teal-300 px-6 [font-family:var(--font-display)] text-2xl text-black shadow-2xl shadow-teal-300/20 sm:w-auto" type="submit" whileHover={{ y: -4, scale: 1.03 }} whileTap={{ scale: 0.98 }}>Send Message</m.button>
-      <p className="mt-4 text-xs leading-5 text-slate-500">This opens your email app with the message already filled in.</p>
+      <p className="mt-4 text-xs leading-5 text-slate-500">This opens Gmail with your message ready to send.</p>
     </m.form>
   )
 }

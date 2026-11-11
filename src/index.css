@@ -190,3 +190,14 @@ p {
     @apply font-sans;
   }
 }
+
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,6 +1,9 @@
 import { LazyMotion, domAnimation } from 'framer-motion'
+import { ReactLenis } from 'lenis/react'
 import BackgroundEffects from './components/BackgroundEffects'
+import CursorGlow from './components/CursorGlow'
 import NavBar from './components/NavBar'
+import Preloader from './components/Preloader'
 import ScrollProgress from './components/ScrollProgress'
 import Footer from './components/Footer'
 import HeroSection from './sections/HeroSection'
@@ -13,18 +16,22 @@ import ContactSection from './sections/ContactSection'
 export default function App() {
   return (
     <LazyMotion features={domAnimation}>
-      <main className="relative min-h-svh overflow-x-hidden bg-black text-slate-50">
-        <BackgroundEffects />
-        <ScrollProgress />
-        <NavBar />
-        <HeroSection />
-        <StrengthsSection />
-        <AboutSection />
-        <ServicesSection />
-        <WorkSection />
-        <ContactSection />
-        <Footer />
-      </main>
+      <ReactLenis root options={{ autoRaf: true, anchors: { offset: -96 }, duration: 1.05, smoothWheel: true }}>
+        <main className="relative min-h-svh overflow-x-hidden bg-black text-slate-50">
+          <BackgroundEffects />
+          <CursorGlow />
+          <ScrollProgress />
+          <Preloader />
+          <NavBar />
+          <HeroSection />
+          <StrengthsSection />
+          <AboutSection />
+          <ServicesSection />
+          <WorkSection />
+          <ContactSection />
+          <Footer />
+        </main>
+      </ReactLenis>
     </LazyMotion>
   )
 }
