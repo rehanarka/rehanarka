@@ -2,6 +2,7 @@ import { LazyMotion, domAnimation } from 'framer-motion'
 import { ReactLenis } from 'lenis/react'
 import BackgroundEffects from './components/BackgroundEffects'
 import CursorGlow from './components/CursorGlow'
+import PixelPet from './components/PixelPet'
 import NavBar from './components/NavBar'
 import Preloader from './components/Preloader'
 import ScrollProgress from './components/ScrollProgress'
@@ -20,6 +21,8 @@ export default function App() {
         <main className="relative min-h-svh overflow-x-hidden bg-black text-slate-50">
           <BackgroundEffects />
           <CursorGlow />
+          <PixelPet variant="teal" startRatio={0.2} />
+          <PixelPet variant="pink" startRatio={0.72} />
           <ScrollProgress />
           <Preloader />
           <NavBar />
