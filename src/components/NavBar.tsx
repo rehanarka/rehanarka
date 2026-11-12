@@ -14,8 +14,8 @@ export default function NavBar() {
 
   return (
     <m.nav className="fixed left-1/2 top-5 z-20 flex min-h-14 w-[min(920px,calc(100%-32px))] -translate-x-1/2 items-center justify-between rounded-lg border border-white/15 bg-zinc-950/45 px-4 shadow-2xl shadow-black/35 backdrop-blur-xl" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-      <a className="[font-family:var(--font-display)] text-3xl text-teal-300 no-underline drop-shadow-[0_0_18px_rgba(94,234,212,0.52)]" href="/">
-        PORTO
+      <a className="[font-family:var(--font-display)] text-2xl text-teal-300 no-underline drop-shadow-[0_0_18px_rgba(94,234,212,0.52)] sm:text-3xl" href="/">
+        PORTFOLIO
       </a>
       <div className="flex gap-5">
         {links.map((link) => (

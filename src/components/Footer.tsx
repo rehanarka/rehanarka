@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="relative z-10 mx-auto w-[min(1100px,calc(100%-32px))] border-t border-white/10 py-10">
       <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:justify-between md:text-left">
         <div>
-          <p className="[font-family:var(--font-display)] text-3xl leading-none text-teal-300">PORTO</p>
+          <p className="[font-family:var(--font-display)] text-3xl leading-none text-teal-300">PORTFOLIO</p>
           <p className="mt-2 text-sm text-slate-300">Fullstack developer based in Jember, Indonesia.</p>
         </div>
         <SocialLinks className="justify-center md:justify-end" />
