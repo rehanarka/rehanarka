@@ -11,7 +11,7 @@ export const socials: { label: string; icon: SocialIcon; href: string }[] = [
 ]
 
 export const strengths = [
-  { value: '10', label: 'Projects shipped', desc: 'Boarding-house search, attendance tracking, store tools, budgeting, an NFC review card. Most of them built solo, from scratch.' },
+  { value: '11', label: 'Projects shipped', desc: 'Boarding-house search, attendance tracking, a job portal, store tools, and an NFC review card. Most of them built solo, from scratch.' },
   { value: 'UI', label: 'Frontend', desc: "I care about spacing, hierarchy, and screens you don't have to think about. If an element isn't useful, it goes." },
   { value: 'API', label: 'Backend', desc: 'Auth, CRUD, databases, and how data moves between them. The part users never see but always feel.' },
 ]
@@ -62,6 +62,19 @@ export const projects: Project[] = [
     cover: '/projects/viso-cover.png',
     gallery: ['/projects/viso-cover.png'],
     url: 'https://viso-chi.vercel.app/',
+  },
+  {
+    title: 'PejuangLoker',
+    type: 'Fullstack Job Portal',
+    team: 'Personal Project',
+    desc: 'A job portal for Indonesia that treats listing quality as the product, not just the number of jobs.',
+    detail: 'PejuangLoker is a monorepo job portal: Next.js on the frontend, a NestJS REST API, PostgreSQL with Prisma, and a separate BullMQ worker. The product focus is information quality. Every listing keeps its original source, publication date, and last-checked time, duplicates are reviewed manually with a similarity score, and scraped jobs only go public after an admin approves them. Candidates get URL-synced search filters, saved jobs, and a private application tracker, while admins get moderation, CSV import with per-row validation, duplicate review, and an audit log.',
+    stack: 'Next.js / NestJS / PostgreSQL',
+    role: 'Fullstack Developer',
+    image: 'linear-gradient(135deg,rgba(37,99,235,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0b1f4d,#020617)',
+    cover: '/projects/pejuang-loker-jobs.jpg',
+    gallery: ['/projects/pejuang-loker-detail.jpg', '/projects/pejuang-loker-admin.jpg'],
+    url: '',
   },
   {
     title: 'ERP SchoolTechIndonesia',
