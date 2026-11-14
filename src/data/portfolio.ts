@@ -72,8 +72,8 @@ export const projects: Project[] = [
     stack: 'Next.js / NestJS / PostgreSQL',
     role: 'Fullstack Developer',
     image: 'linear-gradient(135deg,rgba(37,99,235,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0b1f4d,#020617)',
-    cover: '/projects/pejuang-loker-jobs.jpg',
-    gallery: ['/projects/pejuang-loker-detail.jpg', '/projects/pejuang-loker-admin.jpg'],
+    cover: '/projects/pejuang-loker-cover.jpg',
+    gallery: ['/projects/pejuang-loker-jobs.jpg', '/projects/pejuang-loker-detail.jpg', '/projects/pejuang-loker-admin.jpg'],
     url: '',
   },
   {
