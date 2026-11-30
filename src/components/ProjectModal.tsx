@@ -38,6 +38,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       <m.div className="relative max-h-[88svh] w-[min(620px,100%)] overflow-y-auto rounded-lg border border-teal-300/25 bg-zinc-950/95 p-5 shadow-2xl shadow-teal-300/15 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" data-lenis-prevent initial={{ opacity: 0, y: 36, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.96 }} transition={{ duration: 0.25 }} onClick={(event) => event.stopPropagation()}>
         <button ref={closeButtonRef} className="absolute right-4 top-4 rounded-lg border border-white/10 px-3 py-1 [font-family:var(--font-display)] text-xl text-slate-300 transition hover:border-teal-300/40 hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-teal-300" type="button" onClick={onClose} aria-label="Close project details">Close</button>
         <p className="mb-3 pr-20 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">{project.type}</p>
+        <p className="mb-2 text-xs uppercase tracking-[0.18em] text-slate-500">{project.period} · {project.team}</p>
         <h3 id={titleId} className="[font-family:var(--font-display)] text-[clamp(3.5rem,9vw,6rem)] font-normal leading-[0.82] text-white">{project.title}</h3>
         {images.length > 0 ? (
           <div className="mt-5">

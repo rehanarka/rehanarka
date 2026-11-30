@@ -10,6 +10,7 @@ import Footer from './components/Footer'
 import HeroSection from './sections/HeroSection'
 import StrengthsSection from './sections/StrengthsSection'
 import AboutSection from './sections/AboutSection'
+import ExperienceSection from './sections/ExperienceSection'
 import ServicesSection from './sections/ServicesSection'
 import WorkSection from './sections/WorkSection'
 import ContactSection from './sections/ContactSection'
@@ -29,6 +30,7 @@ export default function App() {
           <HeroSection />
           <StrengthsSection />
           <AboutSection />
+          <ExperienceSection />
           <ServicesSection />
           <WorkSection />
           <ContactSection />

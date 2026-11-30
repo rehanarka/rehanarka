@@ -24,6 +24,7 @@ export const services = [
 
 export type Project = {
   title: string
+  period: string
   type: string
   team: string
   desc: string
@@ -36,35 +37,69 @@ export type Project = {
   url: string
 }
 
+export type Experience = {
+  role: string
+  org: string
+  place: string
+  period: string
+  current?: boolean
+  summary: string
+  highlights: string[]
+  stack: string
+}
+
+export const experiences: Experience[] = [
+  {
+    role: 'Fullstack Developer Intern',
+    org: 'PT. Hanss Business Indonesia (SchoolTech Indonesia)',
+    place: 'Magang Bersertifikat',
+    period: 'Aug 2026 – Present',
+    current: true,
+    summary:
+      'Built modules inside the school ERP product (School Information Management) with a Vue frontend and a Golang backend, then moved on to the DevOps side of the same project.',
+    highlights: [
+      'Shipped the extracurricular module end to end: membership, assessment CRUD with role-based access, reports across four tabs, and PDF/Excel export using gofpdf and excelize.',
+      'Integrated extracurricular scores into the LMS report card, so grades sync without manual re-entry.',
+      'Built alumni management including bulk update and Figma-matched UI, then added a scheduled Python scraper for alumni job listings after designing its ERD and column mapping.',
+      'Wrote the CI/CD pipeline for development → staging → production with approval gates, and made merge to staging require a reviewer instead of a direct push.',
+      'Audited the codebase and produced the audit document, plus fixed the bugs QA kept finding: null scores, wrong logo paths, and empty scraped job details.',
+    ],
+    stack: 'Vue / Golang / SQL Server / Python / CI-CD',
+  },
+  {
+    role: 'Product Developer',
+    org: 'Reviu',
+    place: 'Client Project',
+    period: 'Sep 2026 – Oct 2026',
+    summary:
+      'An NFC and QR review card for small businesses: tap or scan, and the customer lands straight on the shop Google review page.',
+    highlights: [
+      'Designed the product so the destination lives in a dashboard instead of being printed on the card, which means the physical card keeps working after the link changes.',
+      'Shipped the web dashboard, built the card setup flow, and handled the printing and delivery handoff.',
+      'The product is sold and in use by several UMKM.',
+    ],
+    stack: 'NFC / QR / Next.js',
+  },
+  {
+    role: 'Fullstack Web Developer',
+    org: 'Independent Projects',
+    place: 'Self-directed',
+    period: 'Feb 2026 – Present',
+    summary:
+      'Nine applications built from an empty folder, mostly solo, to solve problems I ran into myself or that small businesses around me had.',
+    highlights: [
+      'KosJemberan: boarding-house search platform now used by people looking for a kos in Jember.',
+      'VISO: attendance platform with face recognition and GPS verification, with the recognition running in a separate Python service.',
+      'PejuangLoker: job portal monorepo on Next.js, NestJS, PostgreSQL and Prisma, with a BullMQ worker and an admin moderation flow.',
+    ],
+    stack: 'Next.js / TypeScript / Supabase / Laravel / PostgreSQL',
+  },
+]
+
 export const projects: Project[] = [
   {
-    title: 'KosJemberan',
-    type: 'Fullstack Next.js App',
-    team: 'Personal Project',
-    desc: 'A boarding house (kos) search platform for Jember, with filters, photos, pricing, and facility details.',
-    detail: 'KosJemberan started because finding a kos in Jember is genuinely annoying. You message ten landlords and still know nothing. So the site pulls listings, filters, photo galleries, pricing, facilities, and nearby campus info into one place, so you can decide if a place is worth a visit before you ask anyone.',
-    stack: 'Next.js / TypeScript / Supabase',
-    role: 'Fullstack Developer',
-    image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)',
-    cover: '/projects/kosjemberan-cover.jpg',
-    gallery: ['/projects/kosjemberan-showcase.jpg'],
-    url: 'https://kosjemberan.com',
-  },
-  {
-    title: 'VISO',
-    type: 'Smart Attendance Platform',
-    team: 'Personal Project',
-    desc: 'An attendance app with role-based dashboards, face recognition, and GPS verification.',
-    detail: 'VISO handles attendance for companies from both the admin and employee side. Admins set up workspaces, departments, and shifts; employees clock in with a camera and a GPS check that confirms they are actually on site. Face registration runs a quality check before it saves, and the recognition itself lives in a separate Python service using InsightFace and OpenCV. The web app is Next.js and TypeScript on Supabase, with Auth, RLS policies, and RPC helpers doing the heavy lifting in the database.',
-    stack: 'Next.js / Supabase / FastAPI',
-    role: 'Fullstack Developer',
-    image: 'linear-gradient(135deg,rgba(52,211,153,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#022c22,#020617)',
-    cover: '/projects/viso-cover.png',
-    gallery: ['/projects/viso-cover.png'],
-    url: 'https://viso-chi.vercel.app/',
-  },
-  {
     title: 'PejuangLoker',
+    period: 'Nov 2026 – Present',
     type: 'Fullstack Job Portal',
     team: 'Personal Project',
     desc: 'A job portal for Indonesia that treats listing quality as the product, not just the number of jobs.',
@@ -77,20 +112,22 @@ export const projects: Project[] = [
     url: '',
   },
   {
-    title: 'ERP SchoolTechIndonesia',
-    type: 'School Management System',
-    team: 'Team Project',
-    desc: 'A school management system. I built the extracurricular module with a team.',
-    detail: 'SchoolTechIndonesia is a school management platform for academic and administrative work. I worked on the extracurricular side: categories, members, schedules, attendance, and scoring. The backend was Golang with a clean architecture split into handlers, services, repositories, and routes, and role-based access for admins, teachers, coaches, and students. I also handled frontend API integration and the unglamorous debugging that comes with it: response shapes, dropdown data, permissions, and menu visibility.',
-    stack: 'Vue / Golang / REST API',
-    role: 'Backend Developer',
-    image: 'linear-gradient(135deg,rgba(96,165,250,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)',
-    cover: '/projects/schooltech-cover.png',
-    gallery: ['/projects/schooltech.png'],
-    url: '',
+    title: 'VISO',
+    period: 'Jun 2026 – Nov 2026',
+    type: 'Smart Attendance Platform',
+    team: 'Personal Project',
+    desc: 'An attendance app with role-based dashboards, face recognition, and GPS verification.',
+    detail: 'VISO handles attendance for companies from both the admin and employee side. Admins set up workspaces, departments, and shifts; employees clock in with a camera and a GPS check that confirms they are actually on site. Face registration runs a quality check before it saves, and the recognition itself lives in a separate Python service using InsightFace and OpenCV. The web app is Next.js and TypeScript on Supabase, with Auth, RLS policies, and RPC helpers doing the heavy lifting in the database.',
+    stack: 'Next.js / Supabase / FastAPI',
+    role: 'Fullstack Developer',
+    image: 'linear-gradient(135deg,rgba(52,211,153,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#022c22,#020617)',
+    cover: '/projects/viso-cover.png',
+    gallery: ['/projects/viso-cover.png'],
+    url: 'https://viso-chi.vercel.app/',
   },
   {
     title: 'Reviu',
+    period: 'Sep 2026 – Oct 2026',
     type: 'NFC + QR Product',
     team: 'Client Project',
     desc: 'An NFC and QR card that sends customers straight to a business Google review page.',
@@ -103,7 +140,50 @@ export const projects: Project[] = [
     url: 'https://reviu-pink.vercel.app',
   },
   {
+    title: 'ERP SchoolTechIndonesia',
+    period: 'Jun 2026 – Nov 2026',
+    type: 'School Management System',
+    team: 'Team Project',
+    desc: 'A school management system. I built the extracurricular module with a team.',
+    detail: 'SchoolTechIndonesia is a school management platform for academic and administrative work. I worked on the extracurricular side: categories, members, schedules, attendance, and scoring. The backend was Golang with a clean architecture split into handlers, services, repositories, and routes, and role-based access for admins, teachers, coaches, and students. I also handled frontend API integration and the unglamorous debugging that comes with it: response shapes, dropdown data, permissions, and menu visibility.',
+    stack: 'Vue / Golang / REST API',
+    role: 'Backend Developer',
+    image: 'linear-gradient(135deg,rgba(96,165,250,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1e3a8a,#020617)',
+    cover: '/projects/schooltech-cover.png',
+    gallery: ['/projects/schooltech.png'],
+    url: '',
+  },
+  {
+    title: 'Knitby',
+    period: 'May 2026 – Jun 2026',
+    type: 'Frontend Catalog Website',
+    team: 'Personal Project',
+    desc: 'A brand and catalog site for a crochet business, with a straight line to WhatsApp.',
+    detail: 'Knitby is a React frontend for a crochet brand, not a full store yet. It introduces the brand, shows the catalog, highlights custom orders, and gives visitors one obvious way to get in touch: WhatsApp.',
+    stack: 'React / Vite / Tailwind CSS',
+    role: 'Frontend Developer',
+    image: 'linear-gradient(135deg,rgba(244,114,182,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#831843,#3b0764)',
+    cover: '/projects/knitby-cover.png',
+    gallery: ['/projects/knitby-cover.png'],
+    url: 'https://knitby.vercel.app',
+  },
+  {
+    title: 'Hitungin',
+    period: 'May 2026',
+    type: 'Fullstack Next.js App',
+    team: 'Personal Project',
+    desc: 'A budgeting app that helps your money last until the next payday.',
+    detail: 'Hitungin exists because money tends to vanish quietly. You set a budget, add fixed expenses, pick a saving target, and log daily spending. The app turns that into a daily limit, and an analysis page shows where the money actually went.',
+    stack: 'Next.js / TypeScript / Supabase',
+    role: 'Fullstack Developer',
+    image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)',
+    cover: '/projects/hitungin-cover.jpg',
+    gallery: ['/projects/hitungin-cover.jpg'],
+    url: 'https://hitungin-eight.vercel.app/',
+  },
+  {
     title: 'SnackFlow',
+    period: 'Apr 2026 – Jun 2026',
     type: 'Fullstack Laravel App',
     team: 'Personal Project',
     desc: 'A snack store site with a product catalog, cart, checkout, and admin dashboard.',
@@ -116,7 +196,36 @@ export const projects: Project[] = [
     url: '',
   },
   {
+    title: 'KosJemberan',
+    period: 'Apr 2026 – Jun 2026',
+    type: 'Fullstack Next.js App',
+    team: 'Personal Project',
+    desc: 'A boarding house (kos) search platform for Jember, with filters, photos, pricing, and facility details.',
+    detail: 'KosJemberan started because finding a kos in Jember is genuinely annoying. You message ten landlords and still know nothing. So the site pulls listings, filters, photo galleries, pricing, facilities, and nearby campus info into one place, so you can decide if a place is worth a visit before you ask anyone.',
+    stack: 'Next.js / TypeScript / Supabase',
+    role: 'Fullstack Developer',
+    image: 'linear-gradient(135deg,rgba(94,234,212,0.32),rgba(15,23,42,0.95)),linear-gradient(45deg,#064e3b,#111827)',
+    cover: '/projects/kosjemberan-cover.jpg',
+    gallery: ['/projects/kosjemberan-showcase.jpg'],
+    url: 'https://kosjemberan.com',
+  },
+  {
+    title: 'TALUNA',
+    period: 'May 2026',
+    type: 'Interactive Education Website',
+    team: 'Personal Project',
+    desc: 'An interactive site about gold mining and the Banyuwangi coast, made for learning.',
+    detail: 'TALUNA is an educational site built with React and Vite. It links gold mining to the coastal environment in Banyuwangi through a video background, information markers, learning modules, and pop-ups, with a quiz at the end to check what stuck.',
+    stack: 'React / Vite / Tailwind CSS',
+    role: 'Frontend Developer',
+    image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)',
+    cover: '/projects/taluna-cover.jpg',
+    gallery: ['/projects/taluna-cover.jpg'],
+    url: 'https://taluna.vercel.app',
+  },
+  {
     title: 'TokoFlora',
+    period: 'Apr 2026 – May 2026',
     type: 'Fullstack Laravel App',
     team: 'Personal Project',
     desc: 'A store management app for stock, transactions, and simple reports.',
@@ -130,6 +239,7 @@ export const projects: Project[] = [
   },
   {
     title: 'Monage',
+    period: 'Feb 2026 – May 2026',
     type: 'Fullstack Laravel App',
     team: 'Personal Project',
     desc: 'A daily finance tracker for income, expenses, and balance.',
@@ -140,45 +250,6 @@ export const projects: Project[] = [
     cover: '/projects/monage-cover.jpg',
     gallery: ['/projects/monage-cover.jpg'],
     url: '',
-  },
-  {
-    title: 'Hitungin',
-    type: 'Fullstack Next.js App',
-    team: 'Personal Project',
-    desc: 'A budgeting app that helps your money last until the next payday.',
-    detail: 'Hitungin exists because money tends to vanish quietly. You set a budget, add fixed expenses, pick a saving target, and log daily spending. The app turns that into a daily limit, and an analysis page shows where the money actually went.',
-    stack: 'Next.js / TypeScript / Supabase',
-    role: 'Fullstack Developer',
-    image: 'linear-gradient(135deg,rgba(59,130,246,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#1d4ed8,#020617)',
-    cover: '/projects/hitungin-cover.jpg',
-    gallery: ['/projects/hitungin-cover.jpg'],
-    url: 'https://hitungin-eight.vercel.app/',
-  },
-  {
-    title: 'TALUNA',
-    type: 'Interactive Education Website',
-    team: 'Personal Project',
-    desc: 'An interactive site about gold mining and the Banyuwangi coast, made for learning.',
-    detail: 'TALUNA is an educational site built with React and Vite. It links gold mining to the coastal environment in Banyuwangi through a video background, information markers, learning modules, and pop-ups, with a quiz at the end to check what stuck.',
-    stack: 'React / Vite / Tailwind CSS',
-    role: 'Frontend Developer',
-    image: 'linear-gradient(135deg,rgba(251,191,36,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#0f766e,#082f49)',
-    cover: '/projects/taluna-cover.jpg',
-    gallery: ['/projects/taluna-cover.jpg'],
-    url: 'https://taluna.vercel.app',
-  },
-  {
-    title: 'Knitby',
-    type: 'Frontend Catalog Website',
-    team: 'Personal Project',
-    desc: 'A brand and catalog site for a crochet business, with a straight line to WhatsApp.',
-    detail: 'Knitby is a React frontend for a crochet brand, not a full store yet. It introduces the brand, shows the catalog, highlights custom orders, and gives visitors one obvious way to get in touch: WhatsApp.',
-    stack: 'React / Vite / Tailwind CSS',
-    role: 'Frontend Developer',
-    image: 'linear-gradient(135deg,rgba(244,114,182,0.3),rgba(15,23,42,0.95)),linear-gradient(45deg,#831843,#3b0764)',
-    cover: '/projects/knitby-cover.png',
-    gallery: ['/projects/knitby-cover.png'],
-    url: 'https://knitby.vercel.app',
   },
 ]
 

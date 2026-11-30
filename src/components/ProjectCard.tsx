@@ -21,6 +21,10 @@ export default function ProjectCard({ project, index, onSelect }: ProjectCardPro
           <div className="grid size-11 place-items-center rounded-md border border-teal-300/30 bg-teal-300/10 [font-family:var(--font-display)] text-3xl leading-none text-teal-300">{project.title.charAt(0)}</div>
           <h3 className="[font-family:var(--font-display)] text-4xl font-normal leading-none text-white">{project.title}</h3>
         </div>
+        <div className="mt-3 flex items-center justify-between gap-3 text-xs uppercase tracking-[0.18em] text-slate-500">
+          <span>{project.period}</span>
+          <span>{project.type}</span>
+        </div>
         <p className="mt-4 min-h-24 text-base leading-7 text-slate-300"><strong className="text-slate-100">{project.role}</strong> - {project.desc}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {project.stack.split(' / ').map((item) => (
