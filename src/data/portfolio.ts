@@ -53,8 +53,7 @@ export const experiences: Experience[] = [
     role: 'Fullstack Developer Intern',
     org: 'PT. Hanss Business Indonesia (SchoolTech Indonesia)',
     place: 'Magang Bersertifikat',
-    period: 'Aug 2026 – Present',
-    current: true,
+    period: 'Aug 2026 – Nov 2026',
     summary:
       'Built modules inside the school ERP product (School Information Management) with a Vue frontend and a Golang backend, then moved on to the DevOps side of the same project.',
     highlights: [
@@ -84,7 +83,7 @@ export const experiences: Experience[] = [
     role: 'Fullstack Web Developer',
     org: 'Independent Projects',
     place: 'Self-directed',
-    period: 'Feb 2026 – Present',
+    period: 'Feb 2026 – Nov 2026',
     summary:
       'Nine applications built from an empty folder, mostly solo, to solve problems I ran into myself or that small businesses around me had.',
     highlights: [
@@ -99,7 +98,7 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     title: 'PejuangLoker',
-    period: 'Nov 2026 – Present',
+    period: 'Nov 2026',
     type: 'Fullstack Job Portal',
     team: 'Personal Project',
     desc: 'A job portal for Indonesia that treats listing quality as the product, not just the number of jobs.',
@@ -141,7 +140,7 @@ export const projects: Project[] = [
   },
   {
     title: 'ERP SchoolTechIndonesia',
-    period: 'Jun 2026 – Nov 2026',
+    period: 'Aug 2026 – Nov 2026',
     type: 'School Management System',
     team: 'Team Project',
     desc: 'A school management system. I built the extracurricular module with a team.',
@@ -256,3 +255,18 @@ export const projects: Project[] = [
 export function projectImages(project: Project): string[] {
   return Array.from(new Set([project.cover, ...project.gallery].filter(Boolean)))
 }
+
+const monthIndex: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+}
+
+function toMonthValue(period: string): number {
+  const end = period.split('–').pop()?.trim() ?? period
+  const [month, year] = end.split(' ')
+  return Number(year) * 12 + (monthIndex[month] ?? 0)
+}
+
+export const sortedProjects: Project[] = [...projects].sort(
+  (a, b) => toMonthValue(b.period) - toMonthValue(a.period),
+)

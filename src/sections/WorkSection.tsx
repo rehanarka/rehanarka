@@ -1,6 +1,6 @@
 import { Suspense, lazy, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
-import { projects, type Project } from '../data/portfolio'
+import { sortedProjects as projects, type Project } from '../data/portfolio'
 import { useHorizontalScrollProgress } from '../hooks/useHorizontalScrollProgress'
 import { useIdleReady } from '../hooks/useIdleReady'
 import RevealText from '../components/RevealText'
