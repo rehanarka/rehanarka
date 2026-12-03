@@ -97,6 +97,20 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: 'Jadwalin',
+    period: 'Nov 2026 – Des 2026',
+    type: 'AI Schedule Planner',
+    team: 'Personal Project',
+    desc: 'A weekly schedule manager where fixed blocks stay put and flexible ones get rearranged around them, with or without AI.',
+    detail: 'Jadwalin is a paper-planner style weekly grid, 24 hours across seven days, built around one rule: fixed blocks stay where you put them unless you allow a move. Flexible blocks carry a priority and a time window, so the planner can shift them into the gaps without touching your commitments. Two schedules that collide get resolved by moving whichever block disturbs the least, and when everything is locked the app says so instead of silently breaking something. The interesting part is that the AI is optional. A local planner does the same conflict resolution and has to work on its own, because a scheduler that stops when an API key runs out is not a scheduler. Natural-language instructions are parsed locally for the simple cases and only fall back to the model for the rest, with every suggestion shown as a preview before it is applied. Night shifts crossing midnight are split into two segments, including the Sunday-night case that lands on Monday. Data is stored in Postgres with Row Level Security per user, and the app drops to localStorage when no credentials are configured.',
+    stack: 'Next.js / TypeScript / Supabase',
+    role: 'Fullstack Developer',
+    image: 'linear-gradient(135deg,rgba(124,58,237,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#2e1065,#020617)',
+    cover: '/projects/jadwalin-dashboard.png',
+    gallery: ['/projects/jadwalin-dashboard.png', '/projects/jadwalin-schedule.png'],
+    url: 'https://jadwalin.rehanarka.my.id',
+  },
+  {
     title: 'PejuangLoker',
     period: 'Nov 2026',
     type: 'Fullstack Job Portal',
