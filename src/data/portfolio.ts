@@ -281,6 +281,11 @@ function toMonthValue(period: string): number {
   return Number(year) * 12 + (monthIndex[month] ?? 0)
 }
 
+// Urutan kartu ditentukan oleh urutan array `projects` di atas — yaitu urutan
+// kurasi (dampak & kedalaman teknis), bukan tanggal. Tanggal hanya dipakai
+// sebagai tie-breaker supaya proyek tanpa urutan eksplisit tetap stabil.
 export const sortedProjects: Project[] = [...projects].sort(
-  (a, b) => toMonthValue(b.period) - toMonthValue(a.period),
+  (a, b) =>
+    projects.indexOf(a) - projects.indexOf(b) ||
+    toMonthValue(b.period) - toMonthValue(a.period),
 )
