@@ -121,7 +121,7 @@ export const projects: Project[] = [
     role: 'Fullstack Developer',
     image: 'linear-gradient(135deg,rgba(124,58,237,0.34),rgba(15,23,42,0.95)),linear-gradient(45deg,#2e1065,#020617)',
     cover: '/projects/jadwalin-schedule.png',
-    gallery: ['/projects/jadwalin-schedule.png', '/projects/jadwalin-dashboard.png', '/projects/jadwalin-login.png'],
+    gallery: ['/projects/jadwalin-schedule.png', '/projects/jadwalin-dashboard.png'],
     url: 'https://jadwalin.rehanarka.my.id',
   },
   {
