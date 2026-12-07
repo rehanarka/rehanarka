@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Arka Personal Assistant</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 3rem 1.25rem 5rem;
+    background: #05070d; color: #d7dee8;
+    font: 16px/1.72 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2;
+    margin: 0 0 .4rem; color: #fff; letter-spacing: -.02em;
+  }
+  .updated { color: #7f8b9e; font-size: .9rem; margin: 0 0 2.4rem; }
+  h2 {
+    font-size: 1.05rem; margin: 2.2rem 0 .6rem; color: #fff;
+    letter-spacing: .01em;
+  }
+  p, li { margin: 0 0 .85rem; }
+  ul { padding-left: 1.15rem; }
+  a { color: #5eead4; text-decoration: none; border-bottom: 1px solid rgba(94,234,212,.3); }
+  a:hover { border-bottom-color: #5eead4; }
+  code {
+    background: #111827; padding: .12em .4em; border-radius: 4px;
+    font-size: .88em; color: #a5f3fc;
+  }
+  hr { border: 0; border-top: 1px solid #1c2433; margin: 3rem 0; }
+  footer { color: #7f8b9e; font-size: .86rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Privacy Policy</h1>
+<p class="updated">Arka Personal Assistant · Last updated: 7 December 2026</p>
+
+<p>
+  This application is a <strong>personal automation tool</strong> used by a single individual
+  (the owner) to manage their own schedule, internship logbook, and personal expense records.
+  It is not a public product and does not serve third-party users.
+</p>
+
+<h2>1. What this application accesses</h2>
+<p>With the owner's explicit consent, this application requests access to:</p>
+<ul>
+  <li><strong>Gmail (read-only)</strong> — to locate transaction notification emails from the
+      owner's own bank and service providers, in order to compile a personal spending summary.</li>
+  <li><strong>Google Docs (read and write)</strong> — to read the owner's own internship logbook
+      document and record entries into it when both required conditions are met.</li>
+  <li><strong>Google Drive (read-only)</strong> — to check whether a documentation folder
+      associated with a given date already contains files.</li>
+  <li><strong>Google Calendar, Contacts (read-only), and Sheets</strong> — granted for personal
+      scheduling and record-keeping utilities used by the owner.</li>
+</ul>
+
+<h2>2. What this application does not do</h2>
+<ul>
+  <li>It does <strong>not</strong> collect, store, or process data belonging to any other person.</li>
+  <li>It does <strong>not</strong> sell, rent, trade, or share data with any third party.</li>
+  <li>It does <strong>not</strong> use Google user data for advertising, profiling, or training
+      machine-learning models.</li>
+  <li>It does <strong>not</strong> transfer Google user data to any external service, except the
+      large-language-model provider used to generate the owner's own text summaries, which
+      receives only the minimal extracted fields needed for that task.</li>
+</ul>
+
+<h2>3. How data is stored</h2>
+<p>
+  Data is stored only on infrastructure controlled by the owner: a private VPS and the owner's own
+  devices. OAuth credentials are stored in an encrypted local vault with file permissions restricted
+  to the owner's system account. No data is stored on third-party servers beyond what Google itself
+  retains in the owner's own Google account.
+</p>
+
+<h2>4. Data retention and deletion</h2>
+<p>
+  Derived summaries and sync markers are retained only as long as they are useful for the owner's
+  records. The owner can revoke this application's access at any time at
+  <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">
+  myaccount.google.com/permissions</a>, which immediately invalidates all stored tokens. Locally
+  stored data can be deleted at any time by the owner.
+</p>
+
+<h2>5. Google API Services User Data Policy</h2>
+<p>
+  This application's use of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">
+  Google API Services User Data Policy</a>, including the Limited Use requirements.
+</p>
+
+<h2>6. Security</h2>
+<p>
+  Access is limited to the owner. The server runs a firewall, fail2ban, and key-based SSH
+  authentication. OAuth tokens are never transmitted to any party other than Google's own
+  token endpoint.
+</p>
+
+<h2>7. Children's privacy</h2>
+<p>This application is not directed at children and processes no data relating to minors.</p>
+
+<h2>8. Changes to this policy</h2>
+<p>
+  Any change will be reflected on this page with an updated revision date. Because this is a
+  single-user tool, material changes are unlikely.
+</p>
+
+<h2>9. Contact</h2>
+<p>
+  Questions about this policy or about data handling:<br>
+  <a href="mailto:rehanarka35@gmail.com">rehanarka35@gmail.com</a>
+</p>
+
+<hr>
+
+<h2 id="en">Ringkasan dalam Bahasa Indonesia</h2>
+<p>
+  Aplikasi ini adalah <strong>alat otomasi pribadi</strong> milik satu orang, bukan produk publik.
+  Aplikasi hanya mengakses data milik pemiliknya sendiri: email transaksi di Gmail untuk menyusun
+  ringkasan pengeluaran pribadi, dokumen logbook magang di Google Docs, dan folder dokumentasi di
+  Google Drive.
+</p>
+<p>
+  Data <strong>tidak dijual, tidak dibagikan, dan tidak dipakai untuk iklan</strong> maupun pelatihan
+  model. Kredensial disimpan terenkripsi di server pribadi pemilik. Akses dapat dicabut kapan saja
+  melalui <a href="https://myaccount.google.com/permissions">pengaturan izin akun Google</a>.
+</p>
+<p>
+  Penggunaan data dari Google API mematuhi
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+  termasuk ketentuan Limited Use.
+</p>
+
+<footer>
+  <p>Arka Personal Assistant · Jember, Indonesia · <a href="https://rehanarka.my.id">rehanarka.my.id</a></p>
+</footer>
+
+</main>
+</body>
+</html>
